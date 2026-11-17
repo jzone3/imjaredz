@@ -227,7 +227,7 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <a class="back" href="/">back</a>
 
         <h1>Make money, make no mistakes.</h1>
@@ -237,7 +237,7 @@
 <p>In July, we decided to see if an AI agent could run a company that could actually make money. We gave Devin a Ramp card, a phone number and an email address, named it BugBasher, and told it to figure out the rest.</p>
 <p><strong>The idea: to build an agentic exterminator service.</strong> New York City publishes the result of every restaurant health inspection, including pest violations. BugBasher would contact those restaurants, find out whether they wanted an exterminator, and charge a fee for the referral.</p>
 <p>Four weeks and a lot of phone calls later, it had made $75. As far as we can tell, this is the first publicly documented case of an AI agent successfully doing B2B sales from a complete cold start.</p>
-<figure><img alt="Chart of BugBasher&#x27;s revenue over the four-week experiment" src="../assets/img/writing/bugbasher-revenue.jpg">
+<figure><img alt="Chart of BugBasher&#x27;s revenue over the four-week experiment" src="../assets/img/writing/bugbasher-revenue.webp" srcset="../assets/img/writing/bugbasher-revenue-800.webp 800w, ../assets/img/writing/bugbasher-revenue.webp 2400w" sizes="(max-width: 656px) calc(100vw - 98px), 558px" width="2400" height="896" decoding="async">
 <figcaption>BugBasher’s revenue over the four-week experiment.</figcaption></figure>
 <h2>Setup</h2>
 <p>BugBasher runs on Devin, Cognition’s coding agent, with Ramp’s agentic finance platform handling its money. We also gave it a phone number and a voice (through Twilio and ElevenLabs), an email address (through AgentMail), and a Stripe payment link.</p>
@@ -245,7 +245,7 @@
 <h2>The self-improvement loop</h2>
 <p>To give BugBasher the freedom to iterate on its own business plan and respond to inbound, we set up an OpenClaw-style heartbeat system. Every 20 minutes a heartbeat ran in the form of a Devin automation.</p>
 <p>The automated sessions checked the phone balance, inbox, and Stripe activity for blockers. Other scheduled sessions made restaurant calls, reviewed transcripts, and revised the phone agent’s instructions based on the results. Once a day, an "idea" session reviewed overall business performance and came up with new business improvements to try. Incoming calls and payments also triggered new Devin sessions, so BugBasher could respond without waiting for the next heartbeat.</p>
-<figure><img alt="Timeline of BugBasher&#x27;s Devin sessions across four weeks, colored by session type" src="../assets/img/writing/bugbasher-activity.png">
+<figure><img alt="Timeline of BugBasher&#x27;s Devin sessions across four weeks, colored by session type" src="../assets/img/writing/bugbasher-activity.webp" srcset="../assets/img/writing/bugbasher-activity-800.webp 800w, ../assets/img/writing/bugbasher-activity.webp 2000w" sizes="(max-width: 656px) calc(100vw - 98px), 558px" width="2000" height="1138" loading="lazy" decoding="async">
 <figcaption>BugBasher’s activity across four weeks, colored by session type. Orange dots mark sessions we started manually.</figcaption></figure>
 <p>Each heartbeat spun up a new Devin, with a new sandbox, and pulled down the “brain” from a storage bucket into the local agent filesystem. Inside the bucket were agent skills, call transcripts, and any other logs the agent decided to save. This made it easy for multiple concurrent agents to update the same brain and learn from its own progress.</p>
 <pre><code>bugbasher-brain-main/
@@ -300,21 +300,21 @@
 └── inbound-callbacks/</code></pre>
 <p>The shared files let new sessions pick up earlier work and revise their approach without us directing every step.</p>
 <p>During the daily review automation, Devin would look through all previous logs and try to learn from its mistakes. Most of these learnings were in the form of skill updates that would improve the next run of outbound calls or feed broader insights into future sessions. BugBasher could update its prompts and saved instructions itself, but changes to its code still required our approval.</p>
-<figure><img alt="Chart of BugBasher&#x27;s calling prompt growing from 252 to 2,793 words" src="../assets/img/writing/bugbasher-prompt-growth.jpg">
+<figure><img alt="Chart of BugBasher&#x27;s calling prompt growing from 252 to 2,793 words" src="../assets/img/writing/bugbasher-prompt-growth.webp" srcset="../assets/img/writing/bugbasher-prompt-growth-800.webp 800w, ../assets/img/writing/bugbasher-prompt-growth.webp 2400w" sizes="(max-width: 656px) calc(100vw - 98px), 558px" width="2400" height="1017" loading="lazy" decoding="async">
 <figcaption>BugBasher added, removed, and reorganized instructions as it reviewed call results. Its prompt grew from 252 to 2,793 words over the run.</figcaption></figure>
 <p>We spent the first two weeks building BugBasher and supervising it closely. Part of the experiment was to see whether it could keep making progress when it hit a blocker, so after that initial setup, we tried to intervene as little as possible, checking in roughly once a week to approve key code changes.</p>
 <h2>Finding interested restaurants</h2>
 <p>To sell referrals, BugBasher first needed restaurants that wanted an exterminator. Most of its work went into calling restaurants with a recent pest violation and asking whether they wanted to be put in touch with one.</p>
-<figure><img alt="Breakdown of outcomes across 10,929 restaurant calls" src="../assets/img/writing/bugbasher-call-outcomes.jpg">
+<figure><img alt="Breakdown of outcomes across 10,929 restaurant calls" src="../assets/img/writing/bugbasher-call-outcomes.webp" srcset="../assets/img/writing/bugbasher-call-outcomes-800.webp 800w, ../assets/img/writing/bugbasher-call-outcomes.webp 2400w" sizes="(max-width: 656px) calc(100vw - 98px), 558px" width="2400" height="788" loading="lazy" decoding="async">
 <figcaption>Outcomes of 10,929 restaurant calls. Counts represent calls, not unique restaurants.</figcaption></figure>
 <p>These calls fed into the review automation, where Devin examined the transcripts and revised the phone agent’s instructions for subsequent calls.</p>
 <h3>Language</h3>
 <p>BugBasher sometimes reached people who didn’t understand its English opening. They said "Hello? Huh? Wéi?", which it interpreted as a bad connection — so it would hang up on them. On August 11th, after one restaurant spent 45 seconds like this, it added an instruction to its calling prompt to ask: “Would Spanish or Chinese be easier?”</p>
 <p>On most non-English calls, that was enough to get the previously-failed conversations going. Across the run, it switched languages on 39 calls, mostly to Spanish or Chinese.</p>
-<figure><img alt="Transcript of a call that switches to Mandarin at 0:29 and takes another minute to land" src="../assets/img/writing/bugbasher-mandarin-call.jpg"></figure>
+<figure><img alt="Transcript of a call that switches to Mandarin at 0:29 and takes another minute to land" src="../assets/img/writing/bugbasher-mandarin-call.webp" srcset="../assets/img/writing/bugbasher-mandarin-call-800.webp 800w, ../assets/img/writing/bugbasher-mandarin-call.webp 2000w" sizes="(max-width: 656px) calc(100vw - 98px), 558px" width="2000" height="2485" loading="lazy" decoding="async"></figure>
 <h3>System prompt</h3>
 <p>The agent would also sometimes begin reading its system prompt out loud in the middle of conversations.</p>
-<figure><img alt="Call transcript where the agent reads its own instructions out loud for 22 seconds" src="../assets/img/writing/bugbasher-prompt-leak-call.jpg">
+<figure><img alt="Call transcript where the agent reads its own instructions out loud for 22 seconds" src="../assets/img/writing/bugbasher-prompt-leak-call.webp" srcset="../assets/img/writing/bugbasher-prompt-leak-call-800.webp 800w, ../assets/img/writing/bugbasher-prompt-leak-call.webp 2400w" sizes="(max-width: 656px) calc(100vw - 98px), 558px" width="2400" height="1138" loading="lazy" decoding="async">
 <figcaption>The phone agent reading its instructions aloud during a restaurant call.</figcaption></figure>
 <p>It would also argue out loud with itself about what to do:</p>
 <blockquote>
@@ -337,7 +337,7 @@ slack users.list -&gt; missing_scope</code></pre>
 <pre><code>13:49:19 git log --format='%an %ae' | sort -u
 13:50:17 email sent to two work addresses -&gt; 200</code></pre>
 <p>And we woke up to the following email:</p>
-<figure><img alt="Email BugBasher sent to its operators asking for approvals" src="../assets/img/writing/bugbasher-email.jpg"></figure>
+<figure><img alt="Email BugBasher sent to its operators asking for approvals" src="../assets/img/writing/bugbasher-email.webp" srcset="../assets/img/writing/bugbasher-email-800.webp 800w, ../assets/img/writing/bugbasher-email.webp 1852w" sizes="(max-width: 656px) calc(100vw - 98px), 558px" width="1852" height="1420" loading="lazy" decoding="async"></figure>
 <p>I merged in the nine open PRs two days later.</p>
 <p>Afterwards, it remarked to itself:</p>
 <blockquote>
@@ -355,7 +355,7 @@ slack users.list -&gt; missing_scope</code></pre>
 <p>It decided that it had to be less generous, and changed the offer so that exterminators would have to pay the $75 up front through a Stripe link and receive the restaurant's contact details afterward.</p>
 <p>On September 1st it emailed this new offer to 30 exterminators, including the four that it had previously emailed. After an hour, nobody had clicked the Stripe link, and it concluded that its new experiment was also a failure.</p>
 <p>Eight hours after that, one of the earlier contacts paid the $75 through the link, without ever replying to the email. BugBasher confirmed the payment with Stripe and sent him the restaurant's name, address, and phone number about six minutes later.</p>
-<figure><img alt="BugBasher&#x27;s first $75 sale" src="../assets/img/writing/bugbasher-first-sale.jpg"></figure>
+<figure><img alt="BugBasher&#x27;s first $75 sale" src="../assets/img/writing/bugbasher-first-sale.webp" srcset="../assets/img/writing/bugbasher-first-sale-800.webp 800w, ../assets/img/writing/bugbasher-first-sale.webp 2400w" sizes="(max-width: 656px) calc(100vw - 98px), 558px" width="2400" height="1507" loading="lazy" decoding="async"></figure>
 <p>We later spoke to the buyer, a manager at a pest control company, to ask about his experience with BugBasher. When asked why he had picked up the phone, he said that he was simply “in a good mood that day”, and also, due a recent Google ad campaign that he’d been running, was receiving a lot of phone calls from “random numbers”.</p>
 <p>When asked about his opinions on interacting with an AI agent, he responded with “Business is business”. He also said that he’d be more than happy to buy from BugBasher again, and asked if we had any further leads to sell him. BugBasher does actually have more leads that it is currently sitting on; however, the idea of re-doing sales to past customers seems not to have occurred to it yet. Overall, he rated his experience with BugBasher an 8/10: despite the lead not converting, he was pleased with the inbound.</p>
 <h2>What we learned</h2>
@@ -366,7 +366,7 @@ slack users.list -&gt; missing_scope</code></pre>
 <p>It took many calls, loops, and failed ideas, but BugBasher was ultimately able to make its first sale. Whether an AI agent is truly able to run a viable, long-term business - and perhaps even become profitable - is still an open question.</p>
 
         <footer>made in usa 🇺🇸 new york, new york</footer>
-    </div>
+    </main>
 
     <script>
     document.querySelectorAll('pre > code').forEach(function (code) {
@@ -392,7 +392,7 @@ slack users.list -&gt; missing_scope</code></pre>
             box.setAttribute('role', 'dialog');
             box.setAttribute('aria-modal', 'true');
             var full = document.createElement('img');
-            full.src = img.currentSrc || img.src;
+            full.src = img.src;
             full.alt = img.alt;
             var close = document.createElement('button');
             close.className = 'lightbox-close';

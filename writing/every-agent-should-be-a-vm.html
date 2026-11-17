@@ -223,7 +223,7 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <a class="back" href="/">back</a>
 
         <h1>Every Agent Should Be a VM</h1>
@@ -238,7 +238,7 @@
 </ol>
 <p>This is a term I just made up now: <strong>Human-centric agent design</strong></p>
 <p>In other words, instead of designing coding agents as complex DAGs where models route between levels to different prompts and different tools, <em>these agents are simple two layer while loops</em>.</p>
-<figure><img alt="" src="../assets/img/writing/agent-loop.png" /></figure>
+<figure><img alt="" src="../assets/img/writing/agent-loop.webp" width="735" height="414" decoding="async" /></figure>
 <p>There is one master loop, the one you talk to. And it can call a few different tools.</p>
 <p>Instead of defining hundreds of specialized functions the model can access, the LLM is given access to the bash command line.</p>
 <blockquote>
@@ -252,7 +252,7 @@
 <p><em>I often see Claude Code creating and running Python scripts solely as a way to test its own code!</em></p>
 <p><strong>#2 - It’s just harder to develop DAGs. It takes more time to think through every single path, rather than just letting the model run.</strong></p>
 <p>This is really just the Zen of Python applied to agents: simple is better than complex, flat is better than nested.</p>
-<figure><img alt="" src="../assets/img/writing/less-scaffolding.png" />
+<figure><img alt="" src="../assets/img/writing/less-scaffolding.webp" srcset="../assets/img/writing/less-scaffolding-800.webp 800w, ../assets/img/writing/less-scaffolding.webp 2000w" sizes="(max-width: 656px) calc(100vw - 98px), 558px" width="2000" height="1490" loading="lazy" decoding="async" />
 <figcaption>Less scaffolding, more model</figcaption></figure>
 <p>I think there is another, more subtle reason, that this works well.</p>
 <p>For purposes of prompt engineering (or err... <a href="https://blog.promptlayer.com/what-is-context-engineering/">context engineering</a>), you should treat an LLM like a human. After all, it was trained on human writing.</p>
@@ -286,7 +286,7 @@
 <p>Imagine building that without a filesystem! Possible, but more than 2 hours of work for sure.</p>
 
         <footer>made in usa 🇺🇸 new york, new york</footer>
-    </div>
+    </main>
 
     <script>
     document.querySelectorAll('pre > code').forEach(function (code) {
@@ -312,7 +312,7 @@
             box.setAttribute('role', 'dialog');
             box.setAttribute('aria-modal', 'true');
             var full = document.createElement('img');
-            full.src = img.currentSrc || img.src;
+            full.src = img.src;
             full.alt = img.alt;
             var close = document.createElement('button');
             close.className = 'lightbox-close';

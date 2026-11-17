@@ -210,6 +210,7 @@
             transition: transform 0.5s ease, color 0.3s ease;
         }
         .more-button:hover { color: var(--ink); }
+        button.more-button { background: none; border: 0; padding: 0; font: inherit; }
         a.more-link { text-decoration: none; }
         a.more-link::after { transform: none; }
         .more-button::after {
@@ -234,13 +235,23 @@
             cursor: default;
             touch-action: pan-y pinch-zoom;
         }
-        h1.fallback { display: none; }
+        h1.fallback, .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+        .no-canvas h1.fallback { position: relative; width: auto; height: auto; margin: 0 0 16px; overflow: visible; clip-path: none; white-space: normal; }
         .no-canvas h1.fallback { display: block; }
         .no-canvas #name-canvas { display: none; }
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
 
         <canvas id="name-canvas" aria-hidden="true"></canvas>
         <h1 class="fallback">Hi, I'm Jared Zoneraich</h1>
@@ -279,7 +290,7 @@
             <li><span class="company">Warby Parker</span>, Software Engineering <span class="year">2014</span></li>
             <li><span class="company">Newlio</span>, Software Engineering <span class="year">2012</span></li>
         </ul>
-        <span id="more-button" class="more-button" onclick="toggleMore()">see more</span>
+        <button type="button" id="more-button" class="more-button" aria-expanded="false" aria-controls="hidden-items" onclick="toggleMore()">see more</button>
 
         <h2 data-scramble>Education</h2>
         <ul>
@@ -313,7 +324,7 @@
                 <span class="desc">In-car app to teach new drivers. Featured and invited to speak.</span>
             </li>
         </ul>
-        <a href="projects/" class="more-button more-link">see more</a>
+        <a href="projects/" class="more-button more-link">see more<span class="sr-only"> projects</span></a>
 
         <h2 data-scramble>Writings &amp; Posts</h2>
         <ul>
@@ -329,7 +340,7 @@
             <li><a href="writing/llm-idioms.html">LLM Idioms</a> <span class="year">2025</span></li>
             <li><a href="writing/the-death-of-prompt-engineering-has-been-greatly-exaggerated.html">The Death of Prompt Engineering Has Been Greatly Exaggerated</a> <span class="year">2025</span></li>
         </ul>
-        <span id="more-posts-button" class="more-button" onclick="toggleMorePosts()">see older</span>
+        <button type="button" id="more-posts-button" class="more-button" aria-expanded="false" aria-controls="hidden-posts" onclick="toggleMorePosts()">see older</button>
 
         <h2 data-scramble>Talks &amp; Podcasts</h2>
         <ul>
@@ -342,10 +353,10 @@
             <li><a href="https://www.youtube.com/watch?v=RFKCzGlAU6Q">How Claude Code Works</a> (AI Engineer Conference) <span class="year">2025</span></li>
             <li><a href="https://www.youtube.com/watch?v=exzPO4hAD9s">How to Win With Prompt Engineering</a> (Dan Shipper Podcast) <span class="year">2024</span></li>
         </ul>
-        <span id="more-talks-button" class="more-button" onclick="toggleMoreTalks()">see more</span>
+        <button type="button" id="more-talks-button" class="more-button" aria-expanded="false" aria-controls="hidden-talks" onclick="toggleMoreTalks()">see more</button>
 
         <footer>made in usa 🇺🇸 new york, new york</footer>
-    </div>
+    </main>
 
     <script>
         function toggleMore() {
@@ -355,10 +366,12 @@
                 hiddenItems.classList.remove('hidden');
                 moreButton.textContent = 'see less';
                 moreButton.style.transform = 'rotate(180deg)';
+                moreButton.setAttribute('aria-expanded', 'true');
             } else {
                 hiddenItems.classList.add('hidden');
                 moreButton.textContent = 'see more';
                 moreButton.style.transform = 'rotate(0deg)';
+                moreButton.setAttribute('aria-expanded', 'false');
             }
         }
         function toggleMoreTalks() {
@@ -368,10 +381,12 @@
                 hiddenItems.classList.remove('hidden');
                 moreButton.textContent = 'see less';
                 moreButton.style.transform = 'rotate(180deg)';
+                moreButton.setAttribute('aria-expanded', 'true');
             } else {
                 hiddenItems.classList.add('hidden');
                 moreButton.textContent = 'see more';
                 moreButton.style.transform = 'rotate(0deg)';
+                moreButton.setAttribute('aria-expanded', 'false');
             }
         }
         function toggleMorePosts() {
@@ -381,10 +396,12 @@
                 hiddenItems.classList.remove('hidden');
                 moreButton.textContent = 'see less';
                 moreButton.style.transform = 'rotate(180deg)';
+                moreButton.setAttribute('aria-expanded', 'true');
             } else {
                 hiddenItems.classList.add('hidden');
                 moreButton.textContent = 'see older';
                 moreButton.style.transform = 'rotate(0deg)';
+                moreButton.setAttribute('aria-expanded', 'false');
             }
         }
     </script>

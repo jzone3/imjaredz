@@ -223,7 +223,7 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <a class="back" href="/">back</a>
 
         <h1>LLM Idioms</h1>
@@ -236,7 +236,7 @@
 <p>If you reference "spaghetti and meatballs", it might make a human think to their mother's cooking rather than the pure definition of the word. Same thing happens for models when you talk in Markdown.</p>
 <h2>Talk Nice to Me</h2>
 <p>You want to speak in the language an LLM understands. There are certain things that exist in its world that it understands implicitly without having to re-explain or re-describe them.</p>
-<figure><img alt="" src="../assets/img/writing/llm-idioms.png" /></figure>
+<figure><img alt="" src="../assets/img/writing/llm-idioms.webp" srcset="../assets/img/writing/llm-idioms-800.webp 800w, ../assets/img/writing/llm-idioms.webp 2000w" sizes="(max-width: 656px) calc(100vw - 98px), 558px" width="2000" height="1214" decoding="async" /></figure>
 <p>More simply, they're things like:</p>
 <ul>
 <li><strong>XML</strong> - Models are trained to understand that <code>&lt;</code> and <code>&gt;</code> signs indicate different sections of text. Use that idiom, and the model gets it's a different section.</li>
@@ -286,7 +286,7 @@ Great—please translate that haiku into French.
 <p><em>Speak to LLMs in ways they understand.</em></p>
 
         <footer>made in usa 🇺🇸 new york, new york</footer>
-    </div>
+    </main>
 
     <script>
     document.querySelectorAll('pre > code').forEach(function (code) {
@@ -312,7 +312,7 @@ Great—please translate that haiku into French.
             box.setAttribute('role', 'dialog');
             box.setAttribute('aria-modal', 'true');
             var full = document.createElement('img');
-            full.src = img.currentSrc || img.src;
+            full.src = img.src;
             full.alt = img.alt;
             var close = document.createElement('button');
             close.className = 'lightbox-close';
