@@ -1,9 +1,9 @@
 # Set up Devin Oncall as the first responder for your Datadog alerts
 
-Jared Zoneraich · AWS re:Invent · December 2026 · https://devindatadog.com
+Jared Zoneraich · AWS re:Invent · AIM238 · December 2026 · https://devindatadog.com
 HTML version: https://imjaredz.com/datadog-summit-2026/
 
-This is the leave-behind from my talk, *How Devin builds Devin*, at AWS re:Invent 2026 (and before that, the Datadog Summit SF keynote). Quick version: agents write basically all of our code now, and our team isn't growing anywhere near as fast as the code is. More code means more alerts, and our Datadog alerts were through the roof. Humans can't even get through that backlog. So we made Devin the first responder to every single alert.
+This is the leave-behind from my AWS re:Invent 2026 session, *Closing the Loop: How Cognition's AI Continuously Improves Itself* (AIM238), the talk my slides call *How Devin builds Devin*. An earlier version was my Datadog Summit SF keynote. Quick version: agents write basically all of our code now, and our team isn't growing anywhere near as fast as the code is. More code means more alerts, and our Datadog alerts were through the roof. Humans can't even get through that backlog. So we made Devin the first responder to every single alert.
 
 Every alert gets piped into Slack. Devin picks it up, pulls whatever it needs from Datadog, git, and Slack, and replies in the thread with what it thinks happened. From there we work with it like a teammate. Code changes only happen when a human asks for them.
 
