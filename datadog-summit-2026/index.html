@@ -270,26 +270,26 @@ Devin Oncall responder (Alerts)         │  confidence, next step, @owner,
 
         <h3>Step 2 — Connect Slack to Devin</h3>
         <p><em>Check first:</em> if you can list the org's integrations, check whether Slack shows as connected. Otherwise: do you have Slack tools in this session, and can you look up the alerts channel by name? If yes, the Devin Slack app is installed in the workspace; skip this step.</p>
-        <p>They do this in the Devin app: <strong>Settings → Connections → Slack</strong>. Docs: <a href="https://docs.devin.ai/integrations/slack">docs.devin.ai/integrations/slack</a>.</p>
+        <p>They do this in the Devin app's settings, on the Slack integration page. Menu names differ between plans, so find the page with your settings tools and link it. Docs: <a href="https://docs.devin.ai/integrations/slack">docs.devin.ai/integrations/slack</a>.</p>
 
         <h3>Step 3 — Connect Datadog to Devin (MCP)</h3>
-        <p><em>Check first:</em> list your MCP servers. If Datadog is there, call it (list monitors) to confirm it works, and skip to Step 4. If it isn't and you can install MCP servers from the marketplace, install Datadog yourself; the only part they have to do is enter the keys on the settings page.</p>
-        <p>They do this in the Devin app: <strong>Settings → Connections → MCPs</strong> (the MCP Marketplace). Docs: <a href="https://docs.devin.ai/enterprise/integrations/datadog">docs.devin.ai/enterprise/integrations/datadog</a>.</p>
+        <p><em>Check first:</em> list your MCP servers. If Datadog is there, call it (list monitors) to confirm it works, and skip to Step 4. If it's installed but the call fails (an authorization error, say), have them re-enter the keys below and test again. If it isn't and you can install MCP servers from the marketplace, install Datadog yourself; the only part they have to do is enter the keys on the settings page.</p>
+        <p>They do this in the Devin app's <strong>MCP Marketplace</strong>; link them the page. Docs: <a href="https://docs.devin.ai/enterprise/integrations/datadog">docs.devin.ai/enterprise/integrations/datadog</a>.</p>
         <ol>
             <li>Find <strong>Datadog</strong> and click <strong>Enable</strong>.</li>
             <li>Select their Datadog site/region (e.g. <code>datadoghq.com</code>, <code>datadoghq.eu</code>), then enter a <code>DD-API-KEY</code> and <code>DD-APPLICATION-KEY</code>. They create those in Datadog → Organization Settings → API Keys / Application Keys.</li>
-            <li>Click <strong>Test listing tools</strong>. It should list tools for logs, metrics, monitors, and traces.</li>
+            <li>Click <strong>Test tools</strong>. It should list tools for logs, metrics, monitors, and traces.</li>
         </ol>
         <p>Once this is done, verify it yourself if you can: ask Datadog for the list of active monitors and confirm you get results.</p>
 
         <h3>Step 4 — Set up Devin Oncall (once per organization)</h3>
-        <p><em>Check first:</em> ask them to open <strong>Oncall</strong> in the Devin sidebar (<a href="https://app.devin.ai/oncall">app.devin.ai/oncall</a>). If it shows <strong>Create responder</strong> instead of <strong>Begin setup</strong>, setup is already done; skip to Step 5.</p>
+        <p><em>Check first:</em> ask them to open <strong>Oncall</strong> in the Devin sidebar. If it shows <strong>Create responder</strong> instead of <strong>Begin setup</strong>, setup is already done; skip to Step 5.</p>
         <p>During setup, Devin learns their systems from their telemetry tools and code, and writes skills that every Oncall session uses. They do this in the Devin app:</p>
         <ol>
             <li>Open <strong>Oncall</strong> in the sidebar and click <strong>Begin setup</strong>.</li>
             <li>Connect at least one telemetry tool. The Datadog connection from Step 3 is the one to use.</li>
             <li>Under <strong>Keep Devin's learned skills up to date</strong>, pick how often Devin refreshes its skills (<strong>Monthly</strong> is the default).</li>
-            <li>Click the finalize button (it reads something like <strong>Finalize with 1 tool</strong>).</li>
+            <li>Click the finalize button. Its label counts the connected tools, like <strong>Finalize with 1 tool</strong>.</li>
         </ol>
         <p>Tell them up front: this part <strong>usually takes 1-2 hours</strong> while Devin learns their systems, and they get a notification when Oncall is ready. Setup needs permission to manage Oncall, and only organization admins can connect tools for the whole organization. Do Step 5 while you wait, then come back for Step 6.</p>
 
@@ -304,11 +304,11 @@ Devin Oncall responder (Alerts)         │  confidence, next step, @owner,
         <ol>
             <li>Click <strong>Create responder</strong> and give it a <strong>Name</strong>, like <code>#alerts Responder</code>.</li>
             <li>Set <strong>Responder type</strong> to <strong>Alerts</strong>. The type can't be changed later. (<em>Support + Bugs</em> is the other type, for a channel like <code>#eng-bugs</code>.)</li>
-            <li>Add a <strong>Trigger</strong>: Slack, a channel message in the alerts channel. Add a <strong>condition</strong> so only Datadog alert posts fire it, not people chatting in the channel. For example: message text contains the Datadog notification handle they use, like <code>@slack-alerts</code>.</li>
+            <li>Add a <strong>Trigger</strong>: Slack, a channel message in the alerts channel. Add a <strong>condition</strong> so only Datadog alert posts fire it, not people chatting in the channel. For example: only messages sent by a bot, which is how Datadog's posts arrive.</li>
             <li>Under <strong>Connectors</strong>, make sure the Datadog MCP is selected.</li>
             <li>Paste the runbook below into <strong>Runbook</strong>, with the service → owner → repo table filled in from Step 0. A runbook is optional: Oncall already knows how to investigate alerts, so keep it to what's specific to their team.</li>
             <li>Set <strong>Limits</strong>: a per-session spend limit, so one alert can't run away, and a moderate rate limit. Repeats are already grouped, so a very low rate limit mostly just drops alerts during a storm.</li>
-            <li>Under <strong>Advanced</strong>, turn on a <strong>network policy</strong>, since Slack messages are untrusted input.</li>
+            <li>Under <strong>Advanced</strong>, keep the <strong>network policy</strong> restricted, since Slack messages are untrusted input.</li>
             <li>Click <strong>Create responder</strong>.</li>
         </ol>
 
@@ -339,7 +339,7 @@ the fix.</code></pre>
 
         <h3>Step 7 — Test it</h3>
         <ol>
-            <li>Have them trigger the warning-level monitor from Step 1 (or temporarily lower its threshold), or post a realistic fake alert in the channel.</li>
+            <li>Have them trigger the warning-level monitor from Step 1, or temporarily lower its threshold. A fake alert typed by a person won't do: the trigger only fires on Datadog's own posts.</li>
             <li>Confirm Devin replies in the thread within a few minutes. If it doesn't, check in order: Oncall setup has finished (Step 4), Devin is in the channel (Step 5), the responder is active and its trigger and condition match the alert message (Step 6).</li>
             <li>Read the reply together. If it tagged the wrong person or misread the alert, reply in the thread with the correction, and fix the runbook if the owner table was wrong.</li>
         </ol>
@@ -368,7 +368,7 @@ the fix.</code></pre>
             <li><a href="https://devin.ai/oncall">Devin Oncall</a></li>
             <li><a href="https://docs.devin.ai/product-guides/devin-oncall">Devin Oncall docs</a> (setup, responders, incidents, reports)</li>
             <li><a href="https://docs.devin.ai/product-guides/automations">Devin Automations</a></li>
-            <li><a href="https://docs.devin.ai/enterprise/integrations/datadog">Devin ↔ Datadog integration</a></li>
+            <li><a href="https://docs.devin.ai/enterprise/integrations/datadog">Datadog MCP for Devin</a></li>
             <li><a href="https://docs.datadoghq.com/integrations/slack/">Datadog Slack integration</a></li>
             <li><a href="./prompt.md">This page as Markdown</a></li>
             <li>Questions: <a href="https://x.com/imjaredz">@imjaredz</a></li>
