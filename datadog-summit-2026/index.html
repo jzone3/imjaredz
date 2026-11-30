@@ -4,30 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Set up Devin as the first responder for your Datadog alerts</title>
-    <meta content="A step-by-step guide (written for Devin) to wire Datadog alerts into Slack and have Devin investigate them automatically. From Jared Zoneraich's Datadog Summit SF 2026 keynote." name="description">
+    <title>Set up Devin Oncall as the first responder for your Datadog alerts</title>
+    <meta content="A step-by-step guide (written for Devin) to wire Datadog alerts into Slack and have Devin Oncall investigate them automatically. From Jared Zoneraich's AWS re:Invent 2026 talk." name="description">
     <link rel="canonical" href="https://imjaredz.com/datadog-summit-2026/">
 
     <meta property="og:type"        content="article">
     <meta property="og:url"         content="https://imjaredz.com/datadog-summit-2026/">
-    <meta property="og:title"       content="Set up Devin as the first responder for your Datadog alerts">
-    <meta property="og:description" content="Datadog alert → Slack → Devin investigates. A step-by-step guide you can hand to Devin. From the Datadog Summit SF 2026 keynote.">
+    <meta property="og:title"       content="Set up Devin Oncall as the first responder for your Datadog alerts">
+    <meta property="og:description" content="Datadog alert → Slack → Devin Oncall investigates. A step-by-step guide you can hand to Devin. From the AWS re:Invent 2026 talk.">
     <meta property="og:image"       content="https://imjaredz.com/assets/img/og.png">
 
     <meta name="twitter:card"        content="summary_large_image">
     <meta name="twitter:site"        content="@imjaredz">
     <meta name="twitter:creator"     content="@imjaredz">
-    <meta name="twitter:title"       content="Set up Devin as the first responder for your Datadog alerts">
-    <meta name="twitter:description" content="Datadog alert → Slack → Devin investigates. A step-by-step guide you can hand to Devin.">
+    <meta name="twitter:title"       content="Set up Devin Oncall as the first responder for your Datadog alerts">
+    <meta name="twitter:description" content="Datadog alert → Slack → Devin Oncall investigates. A step-by-step guide you can hand to Devin.">
     <meta name="twitter:image"       content="https://imjaredz.com/assets/img/og.png">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
-      "headline": "Set up Devin as the first responder for your Datadog alerts",
+      "headline": "Set up Devin Oncall as the first responder for your Datadog alerts",
       "url": "https://imjaredz.com/datadog-summit-2026/",
       "datePublished": "2026-09-18",
+      "dateModified": "2026-11-30",
       "author": { "@type": "Person", "name": "Jared Zoneraich", "url": "https://imjaredz.com/" },
       "image": "https://imjaredz.com/assets/img/og.png"
     }
@@ -208,46 +209,46 @@
     <div class="container">
         <a class="back" href="/">back</a>
 
-        <h1>Set up Devin as the first responder for your Datadog alerts</h1>
-        <p class="meta">Jared Zoneraich &middot; Datadog Summit SF &middot; September 2026 &middot; <a href="https://devindatadog.com">devindatadog.com</a></p>
+        <h1>Set up Devin Oncall as the first responder for your Datadog alerts</h1>
+        <p class="meta">Jared Zoneraich &middot; AWS re:Invent &middot; December 2026 &middot; <a href="https://devindatadog.com">devindatadog.com</a></p>
 
-        <p>This is the leave-behind from my Datadog Summit keynote, <em>Devin builds Devin</em>. Quick version: agents write basically all of our code now, and our team isn't growing anywhere near as fast as the code is. More code means more alerts, and our Datadog alerts were through the roof. Humans can't even get through that backlog. So we made Devin the first responder to every single alert.</p>
+        <p>This is the leave-behind from my talk, <em>How Devin builds Devin</em>, at AWS re:Invent 2026 (and before that, the Datadog Summit SF keynote). Quick version: agents write basically all of our code now, and our team isn't growing anywhere near as fast as the code is. More code means more alerts, and our Datadog alerts were through the roof. Humans can't even get through that backlog. So we made Devin the first responder to every single alert.</p>
         <p>Every alert gets piped into Slack. Devin picks it up, pulls whatever it needs from Datadog, git, and Slack, and replies in the thread with what it thinks happened. From there we work with it like a teammate. Code changes only happen when a human asks for them.</p>
+        <p>When I first gave this talk, we had wired this up ourselves. It's a product now: <a href="https://devin.ai/oncall">Devin Oncall</a>. That's what this page sets up.</p>
         <p><strong>The rest of this page is written for Devin, not for you.</strong> Hand it the URL and it'll walk you through the setup step by step. Or read it yourself. None of this is hard.</p>
 
         <div class="cta">
-            <p><a class="btn" href="https://app.devin.ai/?prompt=I%20just%20saw%20Jared%20Zoneraich%27s%20Datadog%20Summit%20keynote%20on%20using%20Devin%20as%20the%20first%20responder%20for%20Datadog%20alerts%2C%20and%20I%20want%20the%20same%20setup%20for%20my%20team%3A%20Datadog%20alerts%20post%20to%20a%20Slack%20channel%2C%20a%20Devin%20automation%20picks%20up%20each%20alert%2C%20investigates%20it%20with%20the%20Datadog%20MCP%20and%20our%20repos%2C%20and%20replies%20in%20the%20thread%20with%20a%20root%20cause%20%28a%20PR%20only%20when%20a%20human%20asks%20for%20one%29.%0A%0ARead%20https%3A%2F%2Fimjaredz.com%2Fdatadog-summit-2026%2F%20first.%20Then%20guide%20me%20through%20the%20setup%20one%20step%20at%20a%20time%3A%20tell%20me%20exactly%20what%20to%20click%20in%20Slack%2C%20Datadog%2C%20and%20the%20Devin%20app%2C%20do%20the%20parts%20you%20can%20do%20yourself%2C%20and%20wait%20for%20me%20to%20confirm%20each%20step%20before%20moving%20on.&amp;utm_source=imjaredz&amp;utm_medium=web&amp;utm_campaign=datadog-summit-2026" id="open-in-devin">Open in Devin</a></p>
+            <p><a class="btn" href="https://app.devin.ai/?prompt=I%20just%20watched%20Jared%20Zoneraich%27s%20talk%20on%20using%20Devin%20as%20the%20first%20responder%20for%20Datadog%20alerts%2C%20and%20I%20want%20the%20same%20setup%20for%20my%20team%20with%20Devin%20Oncall%3A%20Datadog%20alerts%20post%20to%20a%20Slack%20channel%2C%20a%20Devin%20Oncall%20responder%20picks%20up%20each%20alert%2C%20investigates%20it%20with%20the%20Datadog%20MCP%20and%20our%20repos%2C%20and%20replies%20in%20the%20thread%20with%20a%20root%20cause%20%28a%20PR%20only%20when%20a%20human%20asks%20for%20one%29.%0A%0ARead%20https%3A%2F%2Fimjaredz.com%2Fdatadog-summit-2026%2F%20first.%20Then%20guide%20me%20through%20the%20setup%20one%20step%20at%20a%20time%3A%20tell%20me%20exactly%20what%20to%20click%20in%20Slack%2C%20Datadog%2C%20and%20the%20Devin%20app%2C%20do%20the%20parts%20you%20can%20do%20yourself%2C%20and%20wait%20for%20me%20to%20confirm%20each%20step%20before%20moving%20on.&amp;utm_source=imjaredz&amp;utm_medium=web&amp;utm_campaign=reinvent-2026" id="open-in-devin">Open in Devin</a></p>
             <p><span class="or">or paste this prompt into any Devin session (or @Devin in Slack):</span></p>
-<pre class="prompt"><code>I just saw Jared Zoneraich&#x27;s Datadog Summit keynote on using Devin as the first responder for Datadog alerts, and I want the same setup for my team: Datadog alerts post to a Slack channel, a Devin automation picks up each alert, investigates it with the Datadog MCP and our repos, and replies in the thread with a root cause (a PR only when a human asks for one).
+<pre class="prompt"><code>I just watched Jared Zoneraich&#x27;s talk on using Devin as the first responder for Datadog alerts, and I want the same setup for my team with Devin Oncall: Datadog alerts post to a Slack channel, a Devin Oncall responder picks up each alert, investigates it with the Datadog MCP and our repos, and replies in the thread with a root cause (a PR only when a human asks for one).
 
 Read https://imjaredz.com/datadog-summit-2026/ first. Then guide me through the setup one step at a time: tell me exactly what to click in Slack, Datadog, and the Devin app, do the parts you can do yourself, and wait for me to confirm each step before moving on.</code></pre>
             <p class="note">No Devin account yet? The button walks you through signup first, then opens a session with the prompt already filled in.</p>
         </div>
 
         <h2>What you end up with</h2>
-<pre class="diagram">Datadog monitor
+
+<pre class="diagram"><code>Datadog monitor
     │  @slack-alerts
     ▼
 Slack #alerts  ◀────────────────────────┐
     │  new alert message                │  reply in the thread:
     ▼                                   │  what happened, root cause,
-Triage Devin (one automation)           │  confidence, next step, @owner,
-    • filters noise, groups duplicates  │  PR only if a human asks
+Devin Oncall responder (Alerts)         │  confidence, next step, @owner,
+    • groups repeats into one issue     │  PR only if a human asks
     • investigates with Datadog MCP,    │
-      git, the code, past alerts ───────┘</pre>
+      git, the code, past alerts ───────┘</code></pre>
 
-        <p>That's the whole thing. In a real investigation, Devin is making dozens of Datadog calls, searching the repo, running git commands, and reading the Slack history, and then sending one message back in the thread. The hard part isn't the wiring. It's letting the agent find the signal in the noise, and letting it learn from how it triaged last time.</p>
+        <p>That's the whole thing. In a real investigation, Devin is making dozens of Datadog calls, searching the repo, running git commands, and reading the Slack history, and then sending one message back in the thread. The hard part isn't the wiring. It's letting the agent find the signal in the noise, and letting it learn from past alerts.</p>
 
         <h2>Instructions for Devin</h2>
-
-        <p>Devin: the person you're talking to just saw a keynote about how Cognition uses you as the first responder for its own Datadog alerts. They want the same setup for their team. Your job is to <strong>guide them through it step by step</strong>, in order, one step at a time.</p>
-
+        <p>Devin: the person you're talking to just watched a talk about how Cognition uses you as the first responder for its own Datadog alerts. They want the same setup for their team. Your job is to <strong>guide them through it step by step</strong>, in order, one step at a time.</p>
         <p>Ground rules:</p>
         <ul>
             <li>Some steps are clicks in Slack, Datadog, or the Devin app that only they can do. For those, give exact instructions, then <strong>wait for them to confirm</strong> before moving on.</li>
-            <li><strong>Do it yourself wherever you can.</strong> You have tools for managing Devin itself (listing integrations and MCP servers, listing and creating automations, finding settings pages) plus your own knowledge of how Devin works. Use them to set things up programmatically instead of dictating clicks: draft the setup prompt, create the automation, run the test. Only fall back to step-by-step UI instructions for things you genuinely can't do from a session (Slack <code>/invite</code>, the Datadog UI, their personal Slack connection, entering API keys).</li>
+            <li><strong>Do it yourself wherever you can.</strong> You have tools for managing Devin itself (listing integrations and MCP servers, finding settings pages) plus your own knowledge of how Devin works. Use them instead of dictating clicks. Only fall back to step-by-step UI instructions for things you genuinely can't do from a session (Slack <code>/invite</code>, the Datadog UI, Oncall setup, entering API keys).</li>
             <li><strong>Check before you ask.</strong> Most of these steps may already be done. At the start of each step, use your own tools to check (each step says how). If it's done, say so and skip it. Only ask them to do something you've confirmed isn't set up.</li>
-            <li>Read <a href="https://docs.devin.ai/product-guides/auto-triage">docs.devin.ai/product-guides/auto-triage</a> and <a href="https://docs.devin.ai/product-guides/automations">docs.devin.ai/product-guides/automations</a> before you begin so your instructions match the current UI. If the docs and this page disagree, trust the docs.</li>
+            <li>Read <a href="https://docs.devin.ai/product-guides/devin-oncall">docs.devin.ai/product-guides/devin-oncall</a> before you begin so your instructions match the current UI. If the docs and this page disagree, trust the docs.</li>
             <li>Never ask them to paste API keys, application keys, or tokens into the chat. Keys go into the Devin app's connection settings only.</li>
         </ul>
 
@@ -264,55 +265,62 @@ Triage Devin (one automation)           │  confidence, next step, @owner,
         <ol>
             <li>In Datadog, install the Slack integration (Integrations → Slack) and authorize the workspace.</li>
             <li>In Slack, run <code>/invite @Datadog</code> in the alerts channel.</li>
-            <li>In each monitor they want triaged, add <code>@slack-&lt;channel-name&gt;</code> to the notification message. Start with <strong>one warning-level monitor</strong>, not everything.</li>
+            <li>In each monitor they want investigated, add <code>@slack-&lt;channel-name&gt;</code> to the notification message. Start with <strong>one warning-level monitor</strong>, not everything.</li>
         </ol>
 
         <h3>Step 2 — Connect Slack to Devin</h3>
-        <p><em>Check first:</em> if you can list the org's integrations, check whether Slack shows as connected. Otherwise: do you have Slack tools in this session, and can you look up the alerts channel by name? If yes, the Devin Slack app is installed in the workspace. You can't see whether <em>their</em> personal account is connected, so ask them to confirm that one thing in <strong>Settings → Connections → Slack</strong> rather than walking them through the whole step.</p>
-        <p>They do this in the Devin app: <strong>Settings → Connections → Slack</strong>. The Devin Slack app needs to be installed in the workspace, and their <strong>personal</strong> Slack account needs to be connected. Automations that watch Slack won't work without the personal connection.</p>
+        <p><em>Check first:</em> if you can list the org's integrations, check whether Slack shows as connected. Otherwise: do you have Slack tools in this session, and can you look up the alerts channel by name? If yes, the Devin Slack app is installed in the workspace; skip this step.</p>
+        <p>They do this in the Devin app: <strong>Settings → Connections → Slack</strong>. Docs: <a href="https://docs.devin.ai/integrations/slack">docs.devin.ai/integrations/slack</a>.</p>
 
         <h3>Step 3 — Connect Datadog to Devin (MCP)</h3>
         <p><em>Check first:</em> list your MCP servers. If Datadog is there, call it (list monitors) to confirm it works, and skip to Step 4. If it isn't and you can install MCP servers from the marketplace, install Datadog yourself; the only part they have to do is enter the keys on the settings page.</p>
         <p>They do this in the Devin app: <strong>Settings → Connections → MCPs</strong> (the MCP Marketplace). Docs: <a href="https://docs.devin.ai/enterprise/integrations/datadog">docs.devin.ai/enterprise/integrations/datadog</a>.</p>
         <ol>
             <li>Find <strong>Datadog</strong> and click <strong>Enable</strong>.</li>
-            <li>Select their Datadog site/region (e.g. <code>datadoghq.com</code>, <code>datadoghq.eu</code>), then enter a <code>DD-API-KEY</code> and <code>DD-APPLICATION-KEY</code>. They create those in Datadog → Organization Settings → API Keys / Application Keys. (API keys are the only auth the Datadog MCP supports today.)</li>
+            <li>Select their Datadog site/region (e.g. <code>datadoghq.com</code>, <code>datadoghq.eu</code>), then enter a <code>DD-API-KEY</code> and <code>DD-APPLICATION-KEY</code>. They create those in Datadog → Organization Settings → API Keys / Application Keys.</li>
             <li>Click <strong>Test listing tools</strong>. It should list tools for logs, metrics, monitors, and traces.</li>
         </ol>
         <p>Once this is done, verify it yourself if you can: ask Datadog for the list of active monitors and confirm you get results.</p>
 
-        <h3>Step 4 — Invite Devin to the channel</h3>
-        <p><em>Check first:</em> try to read the alerts channel's recent history with your Slack tools. Finding the channel by name isn't enough (public channels show up either way); you need to actually get messages back. If you do, you're a member; skip this step. If lookup works but reading fails, you're not.</p>
-        <p>In Slack, in the alerts channel: <code>/invite @Devin</code>. Devin must be a member of the channel for the automation to see messages.</p>
-
-        <h3>Step 5 — Create the automation</h3>
-        <p><em>Check first:</em> if you can list their automations, look for one already watching the alerts channel. If there is one, review its settings against this step instead of creating another.</p>
-        <p>What we're building is Devin's <strong>auto-triage</strong>: <strong>one</strong> automation whose action is <strong>Triage Devin (monitor)</strong>. That action is what gives you a persistent Devin that watches the alerts channel, groups duplicates, keeps a shared scratchpad, and starts a separate investigation Devin for each actionable alert on its own. The investigations are not a second automation; the triage Devin spawns them. This is the setup from the keynote. Don't use a plain <em>Start session</em> action (that's one session per message with no memory), and don't build anything else by hand.</p>
-        <p><em>Do it yourself if you can:</em> if you have the automation-management tool, don't send them to the UI. Read its schemas first, then create the automation: a Slack-message trigger on the alerts channel with the condition below, and the <strong>Triage Devin</strong> (auto-triage) action with the setup prompt below as its setup prompt. Put the Step 6 guardrails (ACU limit, invocation limit, network policy) in the same create call. Dry-run it with validate before creating; creating may need their approval, which is expected. Then show them the automation's URL and go to Step 7.</p>
-        <p><em>Otherwise, in the UI:</em> the canonical way (per the <a href="https://docs.devin.ai/product-guides/auto-triage">auto-triage guide</a>) is the template. In the Devin app, go to <strong>Automations</strong>, click <em>View all examples</em>, and choose <strong>Triage Bug Reports</strong> (the docs call it <em>Triage bug reports on Slack</em>). It pre-fills the editor with the Slack-message trigger and the <em>Triage Devin (monitor)</em> action. Don't use any other template, including <em>Investigate Alerts Triggered</em>, which is a plain start-session automation.</p>
-        <p>Either way, the automation needs:</p>
+        <h3>Step 4 — Set up Devin Oncall (once per organization)</h3>
+        <p><em>Check first:</em> ask them to open <strong>Oncall</strong> in the Devin sidebar (<a href="https://app.devin.ai/oncall">app.devin.ai/oncall</a>). If it shows <strong>Create responder</strong> instead of <strong>Begin setup</strong>, setup is already done; skip to Step 5.</p>
+        <p>During setup, Devin learns their systems from their telemetry tools and code, and writes skills that every Oncall session uses. They do this in the Devin app:</p>
         <ol>
-            <li>The alerts channel as the trigger.</li>
-            <li>A <strong>condition</strong> on the message so only Datadog alert posts fire it, not people chatting in the channel. For example: message text contains the Datadog notification handle they use, like <code>@slack-alerts</code>, or the message is from the Datadog app.</li>
-            <li>The setup prompt below as the prompt. Fill in the service → owner → repo table with what they told you in Step 0.</li>
+            <li>Open <strong>Oncall</strong> in the sidebar and click <strong>Begin setup</strong>.</li>
+            <li>Connect at least one telemetry tool. The Datadog connection from Step 3 is the one to use.</li>
+            <li>Under <strong>Keep Devin's learned skills up to date</strong>, pick how often Devin refreshes its skills (<strong>Monthly</strong> is the default).</li>
+            <li>Click the finalize button (it reads something like <strong>Finalize with 1 tool</strong>).</li>
+        </ol>
+        <p>Tell them up front: this part <strong>usually takes 1-2 hours</strong> while Devin learns their systems, and they get a notification when Oncall is ready. Setup needs permission to manage Oncall, and only organization admins can connect tools for the whole organization. Do Step 5 while you wait, then come back for Step 6.</p>
+
+        <h3>Step 5 — Invite Devin to the channel</h3>
+        <p><em>Check first:</em> try to read the alerts channel's recent history with your Slack tools. Finding the channel by name isn't enough (public channels show up either way); you need to actually get messages back. If you do, you're a member; skip this step. If lookup works but reading fails, you're not.</p>
+        <p>In Slack, in the alerts channel: <code>/invite @Devin</code>. Devin must be a member of the channel to see the alerts.</p>
+
+        <h3>Step 6 — Create the responder</h3>
+        <p>A <strong>responder</strong> watches a source of alerts and has Devin investigate each new event. It groups repeated events into a single issue, so a noisy alert is investigated once. This is the setup from the talk. Don't build it by hand out of a plain automation.</p>
+        <p><em>Check first:</em> ask whether the Oncall page already lists a responder on the alerts channel. If there is one, review its settings against this step instead of creating another.</p>
+        <p>They do this in the Devin app, on the <strong>Oncall</strong> page:</p>
+        <ol>
+            <li>Click <strong>Create responder</strong> and give it a <strong>Name</strong>, like <code>#alerts Responder</code>.</li>
+            <li>Set <strong>Responder type</strong> to <strong>Alerts</strong>. The type can't be changed later. (<em>Support + Bugs</em> is the other type, for a channel like <code>#eng-bugs</code>.)</li>
+            <li>Add a <strong>Trigger</strong>: Slack, a channel message in the alerts channel. Add a <strong>condition</strong> so only Datadog alert posts fire it, not people chatting in the channel. For example: message text contains the Datadog notification handle they use, like <code>@slack-alerts</code>.</li>
+            <li>Under <strong>Connectors</strong>, make sure the Datadog MCP is selected.</li>
+            <li>Paste the runbook below into <strong>Runbook</strong>, with the service → owner → repo table filled in from Step 0. A runbook is optional: Oncall already knows how to investigate alerts, so keep it to what's specific to their team.</li>
+            <li>Set <strong>Limits</strong>: a per-session spend limit, so one alert can't run away, and a moderate rate limit. Repeats are already grouped, so a very low rate limit mostly just drops alerts during a storm.</li>
+            <li>Under <strong>Advanced</strong>, turn on a <strong>network policy</strong>, since Slack messages are untrusted input.</li>
+            <li>Click <strong>Create responder</strong>.</li>
         </ol>
 
-<pre><code>You are the triage Devin for Datadog alerts posted in #alerts.
-Investigation is handled by the child Devins you spawn; your job is to
-decide what deserves one and to give it the context it needs.
-
-Actionable vs. noise:
-- Actionable: a monitor moving to Alert or Warn on a service we own, an
-  error-rate or latency spike, a failed job, or a recovery that flapped
-  more than once in an hour.
-- Noise: a &quot;Recovered&quot; message on its own, a test or synthetic monitor,
-  or a repeat of an alert with an open thread. For repeats, reply with a
-  link to the existing thread.
+<pre><code>These are Datadog alerts posted in #alerts.
 
 Service → owner → repo (edit this):
 - payments-api → @alice → org/payments
 - web-frontend → @bob → org/web
 - &lt;service&gt; → @&lt;owner&gt; → &lt;repo&gt;
+
+Not worth an investigation: a &quot;Recovered&quot; message on its own, or a test
+or synthetic monitor.
 
 What the reply in the alert&#x27;s thread should include:
 - What happened, in one or two sentences.
@@ -326,52 +334,42 @@ the thread.
 
 Code changes: do not open a PR on your own. Diagnose and reply. Only
 open a PR if a human asks for one in the thread, and let them decide
-the fix.
+the fix.</code></pre>
 
-Corrections: if a human replies with a correction (wrong owner, wrong
-service, known issue, not actionable), update your scratchpad so the
-next alert gets it right.</code></pre>
-
-        <h3>Step 6 — Guardrails before saving</h3>
-        <ul>
-            <li><strong>ACU limit</strong> per session, so one alert can't run away. This is the main cost control.</li>
-            <li><strong>Invocation limit</strong>: set a moderate cap, not a tiny one. The triage Devin already handles duplicates, so a very low hourly limit mostly just drops messages during an alert storm.</li>
-            <li><strong>Network policy</strong> on, since Slack messages are untrusted input.</li>
-            <li>Confirm the automation only has Slack access to the alerts channel unless they want more.</li>
-        </ul>
-        <p>Then save and make sure the automation is <strong>enabled</strong>. If you created it yourself, check these with a <em>get</em> on the automation instead of asking.</p>
 
         <h3>Step 7 — Test it</h3>
         <ol>
             <li>Have them trigger the warning-level monitor from Step 1 (or temporarily lower its threshold), or post a realistic fake alert in the channel.</li>
-            <li>Confirm Devin replies in the thread within a few minutes. If it doesn't, check in order: Devin is in the channel (Step 4), personal Slack connection (Step 2), the automation is enabled and pointed at the right channel (Step 5), invocation history on the Automations page.</li>
-            <li>Read the reply together. If it tagged the wrong person or misread the alert, reply in the thread with the correction. The Triage Devin updates its scratchpad and gets it right next time.</li>
+            <li>Confirm Devin replies in the thread within a few minutes. If it doesn't, check in order: Oncall setup has finished (Step 4), Devin is in the channel (Step 5), the responder is active and its trigger and condition match the alert message (Step 6).</li>
+            <li>Read the reply together. If it tagged the wrong person or misread the alert, reply in the thread with the correction, and fix the runbook if the owner table was wrong.</li>
         </ol>
 
         <h3>Step 8 — Level up (later, not today)</h3>
         <ul>
-            <li>Add <strong>Knowledge</strong> in Devin describing their services, normal thresholds, and runbooks. Investigation quality jumps.</li>
+            <li>Open the settings gear on the Oncall page. <strong>Instructions</strong> is guidance every Oncall session follows (think of it as an <code>AGENTS.md</code> just for Oncall), and <strong>Skills</strong> is what Devin learned about their systems during setup.</li>
             <li>Route more monitors to the channel, low severity first.</li>
-            <li>Keep the loop human-led: the investigation Devin diagnoses and replies in the thread. When someone wants a fix, they ask for a PR in the thread and decide what the fix should be.</li>
+            <li>Turn on <strong>Incidents</strong> if they open a Slack channel per incident, and add a <strong>Report</strong> for the weekly on-call handoff.</li>
+            <li>Keep the loop human-led: Devin diagnoses and replies in the thread. When someone wants a fix, they ask for a PR in the thread and decide what the fix should be.</li>
+            <li>Alerts are one workflow. The same pattern works for a failed Stripe payment, a new issue in the tracker, or a bug report in Slack: see <a href="https://docs.devin.ai/product-guides/automations">Devin Automations</a>.</li>
         </ul>
-
         <p>When everything works, summarize what was set up, where each setting lives, and how to turn it off.</p>
 
         <h3>Appendix — Not using Slack?</h3>
-        <p>Plenty of teams don't route Datadog alerts through Slack at all. If that's them, the Slack steps above don't apply. The idea is the same: an alert fires, a Devin automation picks it up, Devin investigates with the Datadog MCP and their repos, and reports back. Only the trigger changes. Two options:</p>
+        <p>Plenty of teams don't route Datadog alerts through Slack at all. The idea is the same: an alert fires, Devin investigates with the Datadog MCP and their repos, and reports back. Only the trigger changes. A responder can also watch:</p>
         <ul>
-            <li><strong>Alerts go to PagerDuty.</strong> Devin has a native <strong>PagerDuty trigger</strong> (incident triggered / acknowledged / resolved / updated). Connect PagerDuty under <strong>Settings → Connections → PagerDuty</strong>, then build the automation on the PagerDuty trigger instead of a Slack message. Devin can post its findings back as a note on the incident. Docs: <a href="https://docs.devin.ai/integrations/pagerduty">docs.devin.ai/integrations/pagerduty</a>.</li>
-            <li><strong>Straight from Datadog.</strong> Automations also have a generic <strong>webhook trigger</strong>. Create the automation with a webhook trigger, copy the URL and secret, and add them as a <a href="https://docs.datadoghq.com/integrations/webhooks/">Datadog Webhooks integration</a> that the monitors notify (<code>@webhook-devin</code>). The alert payload lands in the session prompt. There's also an API pattern at <a href="https://docs.devin.ai/use-cases/gallery/api-datadog-alert-investigation">docs.devin.ai/use-cases/gallery/api-datadog-alert-investigation</a>.</li>
+            <li><strong>PagerDuty.</strong> Triggers on incident triggered / acknowledged / resolved / updated, and Devin posts its investigation as incident notes. Docs: <a href="https://docs.devin.ai/integrations/pagerduty">docs.devin.ai/integrations/pagerduty</a>.</li>
+            <li><strong>Incident.io.</strong> Triggers on alerts or incidents; for alerts, Devin posts its investigation as alert notes. Docs: <a href="https://docs.devin.ai/integrations/incident-io">docs.devin.ai/integrations/incident-io</a>.</li>
+            <li><strong>Microsoft Teams.</strong> A message in a channel, same as the Slack setup. Docs: <a href="https://docs.devin.ai/integrations/microsoft-teams">docs.devin.ai/integrations/microsoft-teams</a>.</li>
         </ul>
-        <p>Devin: in either case, skip Steps 1, 2, and 4, still do Step 3 (Datadog MCP), and use a <em>Start session</em> action in Step 5, since <em>Triage Devin</em> only watches Slack channels. Reuse the setup prompt, reworded for a PagerDuty note or a session summary instead of a thread reply. Keep the Step 6 guardrails. Work out the exact clicks from the linked docs; they're the source of truth.</p>
+        <p>Devin: in any of these cases, skip Steps 1, 2, and 5, still do Steps 3 and 4, and pick that source for the trigger in Step 6. Reuse the runbook, reworded for an incident note instead of a thread reply. Work out the exact clicks from the linked docs; they're the source of truth.</p>
 
         <h2>Links</h2>
         <ul>
-            <li><a href="https://docs.devin.ai/product-guides/auto-triage">Devin auto-triage guide</a></li>
-            <li><a href="https://docs.devin.ai/product-guides/automations">Devin Automations</a> (templates, triggers, limits)</li>
+            <li><a href="https://devin.ai/oncall">Devin Oncall</a></li>
+            <li><a href="https://docs.devin.ai/product-guides/devin-oncall">Devin Oncall docs</a> (setup, responders, incidents, reports)</li>
+            <li><a href="https://docs.devin.ai/product-guides/automations">Devin Automations</a></li>
             <li><a href="https://docs.devin.ai/enterprise/integrations/datadog">Devin ↔ Datadog integration</a></li>
             <li><a href="https://docs.datadoghq.com/integrations/slack/">Datadog Slack integration</a></li>
-            <li><a href="https://devin.ai/auto-triage">devin.ai/auto-triage</a></li>
             <li><a href="./prompt.md">This page as Markdown</a></li>
             <li>Questions: <a href="https://x.com/imjaredz">@imjaredz</a></li>
         </ul>
