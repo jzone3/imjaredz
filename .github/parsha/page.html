@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>$title</title>
+<link rel="icon" href="cover.png">
+<link rel="alternate" type="application/rss+xml" title="$title" href="$feed_url">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #eef3fa; --card: #fff; --ink: #10213f; --soft: #51658a; --line: #cfdbec; --accent: #1d55b0; --on-accent: #fff; --tint: #dfe9f8;
+    --serif: "Iowan Old Style", "Palatino Linotype", Baskerville, "Libre Baskerville", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b1528; --card: #13213b; --ink: #ebf1fb; --soft: #9db0d1; --line: #263a5e; --accent: #8ab6ff; --on-accent: #0b1528; --tint: #1c3054; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 var(--sans); color: var(--ink); background: var(--bg); }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 20px 72px; }
+  h1, h2, h3, p, ul { margin: 0; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  header { display: flex; gap: 16px; align-items: center; margin-bottom: 28px; }
+  header img { width: 76px; height: 76px; border-radius: 14px; flex: none; }
+  h1 { font: 600 26px/1.2 var(--serif); }
+  header p { color: var(--soft); font-size: 14px; margin-top: 4px; }
+
+  .notice { background: var(--tint); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
+  .hero { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+  .label { color: var(--accent); font-weight: 600; font-size: 14px; }
+  .tag { margin-left: 10px; padding: 3px 9px; border-radius: 99px; background: var(--tint); font-size: 13px; }
+  .hero h2 { font: 600 38px/1.15 var(--serif); margin: 6px 0 8px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; }
+  .hero h2 span { font: 500 28px/1.2 "SBL Hebrew", "Frank Ruehl CLM", "Times New Roman", serif; color: var(--soft); }
+  .when, .who, .source, small { color: var(--soft); font-size: 14px; }
+  .episode { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 18px; }
+  .episode h3 { font: 600 21px/1.3 var(--serif); }
+  .part { color: var(--accent); font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .who { margin-top: 3px; }
+  .source { margin-top: 8px; }
+  audio { display: block; width: 100%; height: 44px; margin-top: 14px; }
+
+  section { margin-top: 36px; }
+  section > h2 { font: 600 20px/1.3 var(--serif); margin-bottom: 10px; }
+  .apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+  .apps a, .apps button { min-height: 46px; display: grid; place-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 500 14px/1.2 var(--sans); text-align: center; text-decoration: none; cursor: pointer; }
+  .apps .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .apps a:hover, .apps button:hover { border-color: var(--accent); }
+
+  .next { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .next li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .next time { color: var(--soft); font-size: 14px; line-height: 24px; }
+  .next h3 { font: 600 17px/24px var(--serif); }
+  .next p { margin-top: 2px; }
+  .next small { display: block; }
+  .next .rest, .next .holiday h3 { color: var(--soft); }
+
+  details { border-top: 1px solid var(--line); padding: 14px 0; }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font: 600 17px/24px var(--serif); }
+  summary small { float: right; font: 14px/24px var(--sans); }
+  details .episode { border: 0; margin: 0; padding-top: 12px; }
+
+  @media (max-width: 520px) {
+    main { padding: 20px 14px 56px; }
+    .hero { padding: 20px 18px; }
+    .hero h2 { font-size: 32px; }
+    .hero h2 span { font-size: 24px; }
+    .apps { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="cover.png" alt="" width="76" height="76">
+    <div><h1>$title</h1><p>$description</p></div>
+  </header>
+  $notice
+  <article class="hero">$hero</article>
+  <nav class="apps" aria-label="Follow this feed">
+    <a class="primary" href="podcast://$feed_bare">Apple Podcasts</a>
+    <a href="overcast://x-callback-url/add?url=$feed_url">Overcast</a>
+    <a href="pktc://subscribe/$feed_bare">Pocket Casts</a>
+    <button type="button" id="copy" data-feed="$feed_url">Copy feed link</button>
+  </nav>
+  <section>
+    <h2>Coming up</h2>
+    <ul class="next">$upcoming</ul>
+  </section>
+  $earlier
+</main>
+<script>
+  const copy = document.getElementById("copy");
+  copy.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(copy.dataset.feed);
+    copy.textContent = "Copied";
+    setTimeout(() => { copy.textContent = "Copy feed link"; }, 2000);
+  });
+</script>
+</body>
+</html>

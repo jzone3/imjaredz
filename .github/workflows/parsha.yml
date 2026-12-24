@@ -1,0 +1,43 @@
+name: Weekly parsha
+
+# Rebuilds /parsha from .github/parsha for the current week. Generator source: side-projects/parsha-podcast.
+on:
+  schedule:
+    - cron: "17 11 * * *" # new episodes come out Thursday 11:00 UTC
+  workflow_dispatch:
+  push:
+    branches: [gh-pages]
+    paths: [".github/parsha/**", ".github/workflows/parsha.yml"]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: parsha
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r .github/parsha/requirements.txt
+      - run: python .github/parsha/build.py --out parsha
+      - name: Commit when the page or feed changed
+        run: |
+          git add parsha
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Weekly parsha: update page and feed"
+          git pull --rebase origin gh-pages
+          git push origin HEAD:gh-pages
+      # A push made with the workflow's own token does not start a Pages build, so ask for one.
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
