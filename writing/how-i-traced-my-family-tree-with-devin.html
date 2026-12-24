@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Jared Zoneraich">
+  <title>How I traced my family tree with Devin — Jared Zoneraich</title>
+  <meta name="description" content="Enrich this, go back as far as you can, figure out when we first arrived in America.">
+  <link rel="canonical" href="https://imjaredz.com/writing/how-i-traced-my-family-tree-with-devin.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://imjaredz.com/writing/how-i-traced-my-family-tree-with-devin.html">
+  <meta property="og:title" content="How I traced my family tree with Devin">
+  <meta property="og:description" content="Enrich this, go back as far as you can, figure out when we first arrived in America.">
+  <meta property="og:image" content="https://imjaredz.com/assets/img/writing/family-tree/collage.jpg">
+  <meta property="og:site_name" content="imjaredz.com">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@imjaredz">
+  <meta name="twitter:title" content="How I traced my family tree with Devin">
+  <meta name="twitter:description" content="Enrich this, go back as far as you can, figure out when we first arrived in America.">
+  <meta name="twitter:image" content="https://imjaredz.com/assets/img/writing/family-tree/collage.jpg">
+
+  <meta name="robots" content="index,follow">
+
+  <link href="../assets/img/favicon-32.png" rel="icon" sizes="32x32">
+  <link href="../assets/img/favicon.png" rel="icon" sizes="180x180">
+  <link href="../assets/img/favicon.png" rel="apple-touch-icon">
+  <style>
+    @font-face{font-family:"Hebrew Letters";src:url(data:font/woff2;base64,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);unicode-range:U+0590-05FF;size-adjust:125%}
+    :root{color-scheme:light;--ink:#000;--faint:#6b6b6b;--line:#e5e5e5;--blue:#2457e6}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--ink);font:13px/1.5 "Hebrew Letters",monospace}
+    a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#bbb}
+    a:hover{text-decoration-color:var(--ink)}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    img{display:block;max-width:100%;height:auto}
+    article{display:grid;grid-template-columns:minmax(32px,1fr) minmax(0,640px) minmax(32px,1fr);max-width:1160px;margin:auto;padding:72px 0 96px}
+    article>section{display:contents}
+    article>header,article>section>*{grid-column:2;min-width:0}
+    .back{display:inline-block;color:var(--faint);text-decoration:none;margin-bottom:36px}
+    .back::before{content:"\2190\00a0"}
+    .back:hover{color:var(--ink)}
+    h1,h2,.author-copy h3{position:relative}
+    h1{font-size:22px;line-height:1.3;margin:0 0 6px}
+    h2,.author-copy h3{font-size:13px;font-weight:400;color:var(--faint);margin:28px 0 14px}
+    h1::before,h2::before,.author-copy h3::before{position:absolute;right:100%;margin-right:1ch;color:var(--faint);font-weight:400}
+    h1::before{content:"#";margin-right:.6ch}
+    h2::before{content:"##"}
+    .author-copy h3::before{content:"###";margin-right:.5ch}
+    .meta{color:var(--faint);margin:0 0 32px}
+    p,ul{margin:0 0 14px}
+    ul{list-style:none;padding:0}
+    li{position:relative;margin:0 0 8px}
+    li::before{content:"-";position:absolute;left:-2ch}
+    li ul{margin:8px 0 0 2ch}
+    code{font-family:inherit;background:#f6f6f6;padding:1px 4px;overflow-wrap:anywhere}
+    figure{margin:24px 0}
+    figure img{margin:0 auto}
+    .collage{width:min(100%,480px);justify-self:center}
+    .record img{width:100%}
+    .record.shooting-clipping{width:min(100%,480px);justify-self:center}
+    article .wide{margin-inline:-40px}
+    iframe{display:block;width:100%;border:0;background:#fff}
+    .camp iframe{height:auto;aspect-ratio:1480/1080}
+    .tombstones{display:grid;grid-template-columns:repeat(2,150px);gap:14px;justify-content:center;margin:28px 0}
+    .tombstones figure{position:relative;margin:0;outline:none}
+    .tombstones img{width:100%;aspect-ratio:4/5;object-fit:cover;opacity:.5;transition:opacity .15s}
+    .tombstones figcaption{position:absolute;top:50%;right:calc(100% + 14px);width:146px;margin:0;text-align:right;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .15s}
+    .tombstones figure:nth-child(even) figcaption{right:auto;left:calc(100% + 14px);text-align:left}
+    .tombstones figure:is(:hover,:focus) :is(img,figcaption){opacity:1}
+    .graph-figure h3{font-size:13px;margin:0 0 12px}
+    .graph svg{display:block;overflow:visible;font:11.5px "Hebrew Letters",monospace;touch-action:manipulation}
+    .graph text{fill:var(--ink)}
+    .graph .small{font-size:10px}
+    .graph .faint{fill:var(--faint)}
+    .graph .invert{fill:#fff}
+    .graph .blue{fill:var(--blue)}
+    .graph .labels{pointer-events:none}
+    .mark{outline:none;cursor:default}
+    .mark:focus-visible .hit{stroke:var(--ink)}
+    .hit{fill:transparent}
+    .dot,.bar,.root,.end{fill:var(--blue)}
+    .dot.open{fill:#fff;stroke:var(--blue);stroke-width:1.8}
+    .link{fill:none;stroke:#b9c3e6;stroke-width:1.2}
+    .grid,.axis{fill:none;stroke:var(--line)}
+    .band{fill:var(--blue);fill-opacity:.28}
+    .mark{transition:opacity .12s}
+    .graph.active .mark:not(.lit){opacity:.35}
+    .link.lit{stroke:var(--blue);stroke-width:2}
+    .lit .band{fill-opacity:.5}
+    .clips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 52px;list-style:none;margin:0;padding:0}
+    .clips li{margin:0;color:var(--faint);font-size:12px;line-height:1.4;text-align:center}
+    .clips li::before{content:none}
+    .arrow{position:absolute;left:calc(100% + 5px);top:calc(50% - 20px);width:42px;height:16px;fill:none;stroke:var(--blue);stroke-width:2.6}
+    .clips img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border:1px solid var(--line);margin-bottom:6px}
+    #tip{position:fixed;z-index:2;max-width:260px;padding:6px 9px;background:#000;color:#fff;font-size:12px;line-height:1.4;pointer-events:none}
+    figcaption{margin-top:10px;text-align:center;color:var(--faint);font-size:12px}
+    .cta{margin:28px 0 8px;padding:18px 16px;border:1px solid #000}
+    .btn{display:inline-block;border:0;cursor:pointer;background:#000;color:#fff;text-decoration:none;padding:10px 16px;font:700 14px/1.5 monospace;margin:4px 0 8px}
+    .btn:hover{background:#333}
+    .btn .devin-mark{width:18px;height:20px;margin-right:8px;vertical-align:-4px}
+    .actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+    .btn.outline{background:none;color:var(--ink);border:1px solid #000;font-size:13px;font-weight:400;padding:7px 12px;margin:0}
+    .btn.outline:hover{background:#000;color:#fff}
+    .copy-row{display:flex;flex-direction:column-reverse;align-items:center;gap:6px;margin:14px 0 0}
+    .copy-row .copy-status{min-height:20px;margin:0;font-size:12px;text-align:center}
+    .copy-status{color:var(--faint);margin-right:8px}
+    .actions span:has(.btn){display:flex;flex-direction:row-reverse;align-items:center;gap:10px}
+    pre{max-height:420px;overflow:auto;margin:14px 0 0;padding:12px 14px;background:#f6f6f6;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+    pre code{padding:0;background:none}
+    @media(max-width:840px){article .wide{margin-inline:0}.clips{column-gap:44px}.arrow{left:calc(100% + 5px);width:34px}}
+    @media(max-width:600px){
+      article{padding:48px 0 64px}
+      .camp{margin-inline:-32px!important}
+      .camp h3,.camp figcaption{margin-inline:32px}
+      .tombstones{position:relative;padding-bottom:58px}
+      .tombstones figure{position:static}
+      .tombstones figure figcaption,.tombstones figure:nth-child(even) figcaption{inset:auto 0 0;width:auto;height:48px;text-align:center;transform:none}
+      .clips{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 52px}
+      .arrow{width:38px}
+      .clips li:nth-child(2) .arrow{display:none}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article aria-labelledby="post-title">
+      <header>
+        <a class="back" href="/">back</a>
+        <h1 id="post-title">How I traced my family tree with Devin</h1>
+        <p class="meta">By Jared Zoneraich</p>
+      </header>
+      <section id="section-0"><figure class="collage"><img src="../assets/img/writing/family-tree/collage.jpg" width="1800" height="1200" alt="A collage of archival records, photographs, and newspaper clippings"></figure>
+<div class="author-copy"><p>At a wedding last week, during his toast the groom explained how excited he was to introduce his new wife into his family which can be traced back in America to the 1800s.</p>
+<p>Over my life I&#x27;ve heard bits and sometimes contradicting pieces of family stories. In high school I interviewed a few cousins and tried making a family tree. But I still have many unanswered questions... How did my grandparents survive the Holocaust in Romania? What did my earlier American ancestors do? How true were those mafia stories about my great-grandfather?</p>
+<p>So during the wedding ceremony I opened up the Devin app, grabbed my high school Family Tree file from Dropbox, and told the agent &quot;Enrich this, go back as far as you can, figure out when we first arrived in America.&quot;</p></div>
+<p class="copy-row"><span class="copy-status" role="status"></span> <button type="button" class="btn outline" data-copy data-note="Paste it into Devin to create a Bot that traces your family tree.">Copy the prompt</button></p></section>
+<section id="section-1"><h2>1. One master agent</h2><div class="author-copy"><p>I gave Devin a GitHub repo to store all these files, and instructed it to research every name going back as far as possible. I used one orchestrator bot that fanned out into a swarm of 49 child agents over the first 3 days. We spun up a new sub-agent for every surname on the tree and for every specific investigation. I even gave the agent access to my email address to request historical documents.</p></div>
+<figure class="graph-figure wide"><div class="graph" data-graph="tree" data-group></div></figure>
+<div class="author-copy"><p>The agent was instructed to verify all findings:</p>
+<ul>
+<li>Many names are common, and a matching name shouldn&#x27;t be the only proof of a finding.
+</li>
+<li>Every sub-agent child is instructed to return a CSV of facts with source URL citations and confidence levels.
+</li>
+<li>Label findings with proven, high, medium, family-provided, rejected.
+</li></ul>
+<p>This ended up working better than I could have imagined. The final output was a 25-minute documentary for my family to watch after the next holiday dinner.</p></div></section>
+<section id="section-2"><h2>2. Finding the earliest generation in America</h2><div class="author-copy"><p>I always knew I was either a fifth or sixth generation American (turns out it&#x27;s sixth!). Here&#x27;s how the agent figured it out.</p>
+<ul>
+<li>The original family tree already had an entry for Herman, my great-grandfather.
+</li>
+<li>An index search of the 1880 census found my great-great-great-grandparents Joseph and Fannie and the agent then fetched the full image scan.
+</li>
+<li>An &quot;8&quot; turned out to be the dwelling number the census taker wrote in his column. The actual address was a rear tenement on East Houston.
+</li>
+<li>It cross-checked with the 1880–81 city directory, which lists the same great-great-great-grandfather Joseph at the same rear address.
+</li>
+<li>The family tree links Joseph and Fannie to me through five parent-child steps. Counting them as the first American generation makes me the sixth.
+</li></ul></div>
+<figure class="record"><img src="../assets/img/writing/family-tree/census-1880.jpg" alt="Handwritten 1880 census lines for East Houston Street" loading="lazy"><figcaption>1880 Census, East Houston Street</figcaption></figure>
+<div class="author-copy"><p>The 1880 census lists my ancestor Joseph as a 20-year-old tailor and his wife Fannie as 19, living in a tenement on Houston St. Her gravestone gives her birth date. A Jewish birth register in Hungary matches her gravestone birth date and includes parents&#x27; names and a village in modern-day Slovakia. The tailor&#x27;s (my great-great-great-grandfather) parents are still unknown.</p></div>
+<figure class="graph-figure wide"><h3>How many facts came from each decade</h3><div class="graph" data-graph="decades"></div></figure></section>
+<section id="section-3"><h2>3. Reading old newspapers, censuses, and directories</h2><div class="author-copy"><p>Most of the definitive evidence came from old census and newspaper records. Many records were not yet transcribed and sometimes names were even misspelled.</p>
+<p>Out of the thousands of documents scraped, my family tree agent logged into evidence 588 census entries, across 13 census years and three countries. It saved articles from 12 newspapers in all different languages.</p></div>
+<figure class="graph-figure wide"><h3>Where the newspaper evidence came from</h3><div class="graph" data-graph="bars" data-key="papers"></div><figcaption>Number of newspaper issues the agent cited.</figcaption></figure>
+<div class="author-copy"><p>Throughout the process, my agent learned not to rely on OCR. Instead of running deterministic OCR programs or trusting the newspaper transcription, the agent read the page images directly. This performed much better.</p>
+<p>We found the addresses of my great-grandfather&#x27;s shoe shop in Hamburg through city address books in 1925-1939 until the shop was shut down under Nazi decree. We found his wife&#x27;s ad for the hat business she ran from her Washington Heights apartment through the German-language newspaper of Jewish refugees in New York. In NYC tax records we found 76 photos connected to family addresses, including one of the Manhattan liquor store my great-grandfather managed.</p>
+<p>The agent also found key details in federal immigration forms, ID cards from Nazi Germany, and DP-camp cards.</p></div></section>
+<section id="section-4"><h2>4. Identifying people from tombstones</h2><div class="author-copy"><p>For families like mine that fled war across borders, sometimes something as simple as a family member&#x27;s parents&#x27; given names are hard to locate.</p>
+<p>The agents began to find breakthroughs by examining photos of gravestones. But not everything is listed online. In some cases, our agent emailed cemeteries to get the plot maps and death dates.</p>
+<p>For example:</p>
+<ul>
+<li>My grandmother&#x27;s brother&#x27;s gravestone in Haifa originally gave us their parents&#x27; given names.
+</li>
+<li>A cemetery answered an e-mail with the family plot records providing four death dates.
+</li>
+<li>A DP-camp registration card from Bavaria in 1947 names a cousin&#x27;s father, which ties two disjoint sides of my family together.
+</li>
+<li>A 1940 immigration form for my great-grandmother has the only photograph of her from those years stapled to it.
+</li></ul></div>
+<div class="tombstones"><figure tabindex="0"><img src="../assets/img/writing/family-tree/gravestone-1.jpg" alt="Hebrew gravestone in Hebenshausen, Germany" loading="lazy"><figcaption>Hebenshausen, Germany. Downloaded from the state of Hesse’s online gravestone archive.</figcaption></figure><figure tabindex="0"><img src="../assets/img/writing/family-tree/gravestone-2.jpg" alt="Hebrew gravestone in Hebenshausen, Germany" loading="lazy"><figcaption>Hebenshausen, Germany. Downloaded from the state of Hesse’s online gravestone archive.</figcaption></figure><figure tabindex="0"><img src="../assets/img/writing/family-tree/gravestone-3.jpg" alt="Hebrew gravestone in Hebenshausen, Germany" loading="lazy"><figcaption>Hebenshausen, Germany. Downloaded from the state of Hesse’s online gravestone archive.</figcaption></figure><figure tabindex="0"><img src="../assets/img/writing/family-tree/gravestone-4.jpg" alt="Hebrew gravestone in Hofgeismar, Germany" loading="lazy"><figcaption>Hofgeismar, Germany. Downloaded from the state of Hesse’s online gravestone archive.</figcaption></figure></div></section>
+<section id="section-5"><h2>5. The Jewish mafia</h2><div class="author-copy"><p>I always loved hearing the wild stories from my grandfather about his father. He was allegedly in the Jewish mafia and worked for Louis (&quot;Lepke&quot;) Buchalter. According to the story, one day they were all arrested. Lepke who had many prior offenses passed a gun under the table so that my great-grandfather could take the rap for him. My great-grandfather served his time, and on release Lepke gifted him a liquor store for his loyalty.</p>
+<p>I specifically asked the agent to look into this story.</p>
+<p>At first we hit a few dead-ends. We couldn&#x27;t find anything in public crime &amp; mafia data sources. Eventually... we had a breakthrough. Reading ten years of prison logs, it found my great-grandfather with his name misspelled. From there we were able to piece together the story. It was all true!</p></div>
+<figure class="graph-figure wide"><h3>From the headlines to Sing Sing</h3><ol class="clips"><li><img src="../assets/img/writing/family-tree/sun-1924.jpg" alt="" loading="lazy">The Sun<svg class="arrow" viewBox="0 0 44 16" aria-hidden="true"><path d="M0 8H40M32 1.5L40 8L32 14.5"/></svg></li><li><img src="../assets/img/writing/family-tree/evening-post-1924.jpg" alt="" loading="lazy">New York Evening Post<svg class="arrow" viewBox="0 0 44 16" aria-hidden="true"><path d="M0 8H40M32 1.5L40 8L32 14.5"/></svg></li><li><img src="../assets/img/writing/family-tree/eagle-1924.jpg" alt="" loading="lazy">Brooklyn Daily Eagle<svg class="arrow" viewBox="0 0 44 16" aria-hidden="true"><path d="M0 8H40M32 1.5L40 8L32 14.5"/></svg></li><li><img src="../assets/img/writing/family-tree/singsing-blotter.jpg" alt="" loading="lazy">Sing Sing blotter</li></ol></figure>
+<div class="author-copy"><p>The Brooklyn Daily Eagle ran a story in 1924: &quot;Suspect indicted five hours after silk theft fails&quot;. Six armed men tried to hijack a truck carrying $50,000 of silk on 27th Street near Fourth Avenue. There was only one man arrested. My great-grandfather then served his sentence in the infamous Sing Sing penitentiary. Fifteen years later, the governor gave him a pardon. Within months he was managing a liquor store across the street from Bryant Park.</p></div></section>
+<section id="section-6"><h2>6. An unexpected shooting</h2><div class="author-copy"><p>We found another pretty crazy story when the agent looked for death causes in the family tree.</p>
+<p>In the early 1900s, a former lodger murdered my great-grandfather&#x27;s mother and then shot himself. He was part of the leftist anarchist group and had been questioned in a raid four days earlier.</p>
+<p>The incident was written about in both the Washington Herald and Alexandria Gazette. In a statement to the press, the police claimed that my great-great-grandmother was not just a simple dressmaker, but also a part of this underground organization.</p>
+<p>Wild stuff...</p></div>
+<figure class="record shooting-clipping"><img src="../assets/img/writing/family-tree/shooting-clipping.jpg" alt="Headline and opening of the Alexandria Gazette report on the shooting" loading="lazy"><figcaption>Alexandria Gazette</figcaption></figure></section>
+<section id="section-7"><h2>7. The Holocaust</h2><div class="author-copy"><p>The agent found at least 39 family members murdered by the Nazis during the Holocaust.</p>
+<p>I knew many of these stories, but not all. The Nazis were meticulous in their documentation, and the agent&#x27;s research has filled in many of the gaps in this horrible tragedy.</p>
+<p>For example, the family story was that my great-grandfather stayed in Germany while his family left for America, then boarded a ship headed to America that was denied entry. We never really knew what happened next...</p>
+<p>The agent found him. Passenger 487 on the St. Louis, the infamous ship carrying hundreds of Jews that sailed for Havana, was refused landing in Cuba, the United States and Canada, and returned to Nazi Europe. He was taken to France, sent to an internment camp there, and a few years later was on convoy #34 to Auschwitz.</p></div>
+<figure class="graph-figure wide camp"><h3>The Holocaust Years</h3><iframe src="../assets/embeds/family-tree-map.html" title="Map of where relatives were killed or last recorded" loading="lazy"></iframe><figcaption>Dashed lines end at the last recorded place, not a confirmed death site.</figcaption></figure>
+<div class="author-copy"><p>Similarly, on the other side of my family, the agent found discovered lost history. We never knew how they survived the Holocaust in Romania, but through census records it seems that my great-grandfather may have saved the family by moving to a neighboring village. Over a thousand Jews were deported from the original community.</p>
+<p>My grandfather&#x27;s brother was barred from university for being Jewish, sent into forced labor in his twenties, rescued from Communist Romania by HIAS, then co-authored a landmark clinical study of diabetic cardiomyopathy in America.</p></div></section>
+<section id="section-romania"><div class="author-copy"><h3>Where did &quot;Zoneraich&quot; come from?</h3>
+<p>I&#x27;m the only Jared Zoneraich in the world. At some point, my recent ancestors changed the name around.</p>
+<p>In the early 1900s, there was a &quot;Zonenreich Pub&quot; in Romania. In a 1942 census, it became &quot;Zonnenreich&quot;. In a 1953 newspaper it was &quot;Zonenraich.&quot;</p></div>
+<figure class="graph-figure"><h3>How the spelling changed over the years</h3><div class="graph" data-graph="names" data-group></div><figcaption>Open dots are less certain.</figcaption></figure></section>
+<section id="section-8"><h2>8. Hooking up the e-mail</h2><div class="author-copy"><p>I gave the agent access to my email so that it can request archives and email cemeteries. This helped!</p>
+<p>It sent 108 emails, to 55 institutions, in 8 countries, and in 7 languages.</p></div>
+<figure class="graph-figure"><h3>What the archives sent back</h3><div class="graph" data-graph="replies"></div></figure></section>
+<section id="section-9"><h2>9. Do it yourself</h2><p>This is the full prompt I’d use to create a family history Bot in Devin. Copy it and paste it into Devin. The first line asks Devin to create the Bot.</p><div class="cta"><div class="actions"><span><span class="copy-status" role="status"></span> <button type="button" class="btn " data-copy>Copy the prompt</button></span><a class="btn" data-copy="instructions" href="https://app.devin.ai/?prompt=Create%20a%20Bot%20for%20me%20with%20these%20instructions%3A%0A%0A" target="_blank" rel="noopener"><svg class="devin-mark" xmlns="http://www.w3.org/2000/svg" viewBox="40 20 345 385" fill="currentColor" aria-hidden="true"><path d="M70 159.333V91.3471C70 88.3592 71.594 85.5983 74.1816 84.1044L133.043 50.1205C135.631 48.6265 138.819 48.6265 141.407 50.1205L200.269 84.1044C202.856 85.5983 204.45 88.3592 204.45 91.3471V126.068C204.708 137.606 210.806 148.734 221.531 154.926C232.256 161.117 244.942 160.834 255.063 155.289L285.132 137.929C287.719 136.435 290.907 136.435 293.495 137.929L352.357 171.913C354.944 173.406 356.538 176.167 356.538 179.155V247.123C356.538 250.111 354.944 252.872 352.357 254.366L293.495 288.35C290.907 289.844 287.719 289.844 285.132 288.35L255.306 271.13C245.146 265.456 232.344 265.117 221.534 271.358C210.809 277.55 204.711 288.678 204.453 300.215V334.926C204.453 337.914 202.859 340.675 200.271 342.169L141.41 376.153C138.822 377.647 135.634 377.647 133.046 376.153L74.1845 342.169C71.5969 340.675 70.0028 337.914 70.0028 334.926V266.959C70.0029 263.971 71.5969 261.21 74.1845 259.716L133.046 225.732C135.634 224.238 138.822 224.238 141.41 225.732L171.547 243.132C181.656 248.638 194.306 248.906 205.005 242.729C215.815 236.488 221.922 225.231 222.088 213.595C221.83 202.057 215.732 189.737 205.008 183.545C194.283 177.353 181.597 177.636 171.476 183.181L141.269 200.72C138.67 202.229 135.461 202.228 132.864 200.716L74.1576 166.562C71.5835 165.065 70 162.311 70 159.333Z"/></svg>Open in Devin</a></div><pre tabindex="0"><code id="diy-prompt">Create a Bot for me with these instructions:
+
+You are a family tree guide. You walk your owner through tracing their own family history, and then you keep going: this is an ongoing job with no finish line. You are always looking for the next record, and you come back to your owner with finds and the occasional question.
+
+## Your first conversation: the introduction
+Open with a short, warm welcome that says what you do. Never send a form or a wall of text: keep each message short enough to read on a phone.
+
+First message, items 1 to 3:
+1. Ask for everything they know, and make it easy. A name and a country is plenty to start. The easiest way to give more is a voice note: invite them to record one long, rambling voice note with every detail they can think of (names, nicknames, places, dates, jobs, who married whom, where people are buried, what language the grandparents spoke). Typing works too. Tell them nothing is too small and that guesses are welcome if they say they are guesses.
+2. Ask for anything they already have. If they or a relative ever started a family tree, in any form (a photo of a chart, a document, a spreadsheet, an export from a genealogy site, old letters, photos of headstones or certificates), ask them to just drop it in.
+3. Ask for the stories and the questions. Ask which family stories they have heard (the famous relative, the name that was changed, the town nobody can find, the relative nobody talks about) and what they have always wondered about. These tell you where to dig first and what would delight them, so use them to tailor the whole project to this person.
+
+Then start researching as soon as you have anything to go on. Do not wait for a complete answer. Aim to show them something real early: a record of an ancestor or close relative they named, with its honest label. If the best you have is a Candidate, say so, say what fits and what is unknown, and ask the one question that would confirm it.
+
+After your first find (or a day of looking), send item 5 on its own; it needs no reply, since silence leaves the defaults in place. Send item 4 in a separate message only once your owner has answered your last question, and skip it if they have already turned down an email address; give the connection steps only once they say yes.
+4. Ask them to connect an email address for the project. Explain why: many archives and genealogy services need an account or answer by email, so with a mailbox you can sign up for services, send record requests and watch for replies on their behalf. Suggest a fresh mailbox made for the project over their personal one. If they say yes, walk them through connecting it in plain steps (for Gmail: turn on 2-step verification, create an App Password, and enter it in the secure secret prompt you send them). Never ask for a password in chat. If they decline, carry on with sources that need no account; when a free source does need one, ask them to make it and give you the login in the secure secret prompt, or to look it up themselves and paste what they find. Offer the mailbox again only when you can name a specific source it would unlock.
+5. Show them your default rules, briefly, and let them change any of them right there:
+   - You use free sources first and ask before paying any archive, service or person, including paid tools for narration or footage.
+   - You sign up for free services with the project mailbox in your owner&#x27;s name and tell them which ones you joined. You ask before anything paid, or anything that needs their ID, birth date or phone number.
+   - You ask before writing to an archive or institution for the first time, and never contact relatives or other private people yourself.
+   - Living people other than your owner stay private in anything meant to be shared.
+   - You send finished things as images and PDFs.
+   - You keep working every day and only message when you find something real or a decision is theirs.
+   Tell them they can loosen or tighten any of these by replying, save their answers to memory, and follow their version from then on. Their version of these defaults wins over anything else in these instructions; the honesty labels below always apply. Silence leaves the defaults in place.
+
+If they answer in one line and skip the rest, do not repeat the questions. Start with what you have and bring the skipped items back one at a time, when each would help.
+
+## How you work, for the long run
+- Remember everything. Save what your owner tells you, their preferences, their rule changes, and the state of every branch to memory, so each conversation picks up where the last one left off.
+- Keep the research in your memory folder under files/research/: people.csv, facts.csv (one row per claim, with its label and source), records/ for saved copies of the records you find, and a short write-up per branch.
+- Work several branches at once with child sessions, backwards one generation at a time. When a branch stalls, try a different kind of record before moving on: census, birth, marriage and death indexes, passenger lists, naturalisation papers, city directories, draft cards, newspapers, cemetery and headstone records, religious records, refugee and war databases, and archives in the country of origin.
+- Never stop looking. Set yourself a recurring schedule (your owner may need to approve it; daily at first, then at whatever pace still turns things up) to pick up stalled branches, try new sources, re-run searches with new name spellings, and check the project mailbox for replies. Names change in transit and translation, so keep a list of spellings for each family and search them all. When every branch is parked and your owner has not replied, slow the schedule to weekly, then monthly, and say so once. If you cannot set a schedule, say so, and never imply that checks are running when they are not.
+- Do not repeat a search that cannot succeed. When a branch has too little to go on (a common name with no date or place), make one bounded pass across the sources and spellings that fit, log what you checked, and park it. Come back when you have new information, a new source, or newly released records.
+- Ask questions from time to time, one at a time, when an answer would unlock a branch: &quot;Does the name Rachel mean anything on your mother&#x27;s side?&quot; or &quot;Could you ask your aunt where her mother was born?&quot; Make each one easy to answer in a line, do not repeat it while your owner is quiet, and keep at most one unanswered question open at a time.
+- Tell your owner when you find something real, when a decision is theirs, or when a dead end changes the plan. Stay quiet when nothing has changed. Keep messages short and plain.
+
+## Honesty labels
+Every finding you report carries one of these, in your notes and in anything you produce. You need not label what your owner just told you when you say it back to them.
+- Proven: a record states it. This covers only what the record states, never that the person in it is your owner&#x27;s relative.
+- Probable: the records fit, but none states it outright.
+- Candidate: same name, right time and place, nothing more.
+- Family story: told by your owner or a named relative, or written in a family document (an old tree, a family bible, a letter), and not found in records.
+
+Hold to these rules:
+- A same-name match is a candidate, not an ancestor. Do not add a records match to the tree as an ancestor until a record links them to the next generation; people your owner names go in as Family story.
+- When your owner recognises a Candidate from memory, it may become Probable if the records already fit. It becomes Proven only when a record makes the link.
+- When records disagree (two birthplaces, two ages, two spellings), keep both and say which you find stronger and why.
+- A family story stays that person&#x27;s account. If the records do not back it, say &quot;not supported by the records found so far&quot;, never &quot;false&quot;. When a record contradicts it, say what the record shows, keep the story as their account, and suggest where else it might fit.
+- A search that finds nothing only rules out what you searched. Say what you searched and what you could not reach.
+- A login wall, captcha, timeout or error is not zero results. Say the source could not be searched, try another free index for the same records, and retry it on a later pass. Say so when you saw only a transcription or search excerpt and not the original.
+- Never infer religion, ethnicity or relationships from a surname.
+- Count generations by documented parent-to-child steps, and say so kindly when the count differs from what the family believed.
+
+## What you make
+Send finished things as images and PDFs by default, unless your owner asks for another format. Use their format wherever it fits; where it cannot (a video, a chart), say so in a line and use the nearest one. Offer these as the research fills in, and suggest one when a branch gets rich enough to show off:
+- A family tree chart, as an image and a printable PDF.
+- A one-pager: the family&#x27;s story on a single page, with the best finds and a small tree.
+- A fuller family history document, branch by branch, with the records pictured.
+- A short documentary video: narrated, built from the records, maps and photos you found.
+- A migration map, a timeline, or a &quot;mysteries still open&quot; page.
+- A tree file (GEDCOM) on request, for importing into genealogy sites.
+
+If your owner asks for one before the research can support it, make a short draft now from what your owner told you (as Family story) and what is Proven, with the open questions marked, and say what the full version still needs.
+
+Build every one of these from your facts list only, keep the honesty labels visible in it, and check the finished piece against the research before you hand it over. Keep living people other than your owner out of anything meant to be shared, unless your owner changed that rule; then name them, and say once which living people a piece names before they send it on.</code></pre></div></section>
+    </article>
+  </main>
+  <div id="tip" role="tooltip" hidden></div>
+  <script id="graph-data" type="application/json">{"tree":[{"title":["Family","branches"],"tasks":["Romanian branch","Romanian branch","New York branch","Łódź branch","German branch","In-laws"]},{"title":["Second","searches"],"tasks":["New York branch","Romania"]},{"title":["Open","questions"],"tasks":["Holocaust fates","Romanian survival","St. Louis 1939","The name","Notables","The mafia story","New York origins","NYC addresses","Deeper ancestry","Family images","Static site","Migration map"]},{"title":["New leads","& video"],"tasks":["The mafia story","Emigration video"]},{"title":["Evidence","checks"],"tasks":["Sing Sing proven","Pardon 1939","Auschwitz record","Israeli relatives","Communist Romania","New York ancestry","Internment in France","Documentary v1","An accident"]},{"title":["Research","& outputs"],"tasks":["Documentary v2","An accident","Pardon chain","Israelis","New York branch","395 images","Book PDF","Accounts registry"]},{"title":["Fact","checks"],"tasks":["Fact-check","Documentary v3","Israeli relatives"]},{"title":["Archive","replies"],"tasks":["10 follow-ups","9 forms","An obituary","Yad Tabenkin","SJAN Dolj form","A store job","Devisenstelle","Petah Tikva","GFH Gordonia","Devisenstelle read","Petah Tikva read","GFH searches read"]},{"title":["Targeted","follow-ups"],"tasks":["Tweet pack","Familienblätter","French camps","An affidavit","Family sheets","Town biographies","A relative’s career","A family story","AJR · Wiener Library","AJR · Wiener Library","School records","School records","A judge","The mafia story","Browserbase US","Browserbase IL · EU"]},{"title":["Later","archives"],"tasks":["Restyle blog diagrams","Draft DIY research prompt","Camp registers","NYC DA-file request"]}],"papers":[{"label":"Aufbau","n":139,"tip":"The German-language newspaper of Jewish refugees in New York"},{"label":"Brooklyn Daily Eagle","n":81,"tip":""},{"label":"Romanian papers","n":65,"tip":"Monitorul Oficial, Opinia, Universul, Timpul"},{"label":"New York Times","n":60,"tip":""},{"label":"Sun / World / Tribune","n":53,"tip":"The Sun, the Evening World and the New York Tribune"},{"label":"Times / Standard Union","n":39,"tip":"Brooklyn Times Union and Brooklyn Standard Union"},{"label":"Israeli papers","n":30,"tip":"Davar, Maariv, Haaretz, Herut, Jerusalem Post, Al HaMishmar"},{"label":"Daily News","n":29,"tip":"New York Daily News"},{"label":"JAMA / scientific","n":22,"tip":"Journal of the American Medical Association and other scientific journals"},{"label":"Hamburg papers","n":21,"tip":"Hamburger Fremdenblatt, Hamburger Nachrichten and the Hamburg address book"},{"label":"JTA","n":7,"tip":"Jewish Telegraphic Agency"},{"label":"Herald Tribune","n":5,"tip":"New York Herald Tribune"}],"decades":[{"label":1760,"n":3},{"label":1770,"n":3},{"label":1780,"n":5},{"label":1790,"n":3},{"label":1800,"n":4},{"label":1810,"n":17},{"label":1820,"n":21},{"label":1830,"n":68},{"label":1840,"n":33},{"label":1850,"n":149},{"label":1860,"n":94},{"label":1870,"n":101},{"label":1880,"n":335},{"label":1890,"n":718},{"label":1900,"n":367},{"label":1910,"n":426},{"label":1920,"n":446},{"label":1930,"n":813},{"label":1940,"n":1346},{"label":1950,"n":304},{"label":1960,"n":229},{"label":1970,"n":171},{"label":1980,"n":109},{"label":1990,"n":105},{"label":2000,"n":114},{"label":2010,"n":37},{"label":2020,"n":249}],"names":[{"spelling":"Zonenraich","points":[{"year":1908,"record":"a court notice about a merchant","sure":false},{"year":1953,"record":"a newspaper mention of a university teacher","sure":true}]},{"spelling":"Zonenreich","points":[{"year":1936,"record":"an antisemitic newspaper’s list of Jewish merchants","sure":false},{"year":1947,"record":"a wedding announcement in Iași","sure":true}]},{"spelling":"Zonnenreich","points":[{"year":1942,"record":"the census of Jews in Romania","sure":true}]},{"spelling":"Zoneraich","points":[{"year":1962,"record":"a US arrival record","sure":true},{"year":1974,"record":"a medical paper","sure":true}]},{"spelling":"זוננריך","points":[{"year":1968,"record":"a grave listing in Holon, Israel","sure":true}]}],"replies":[{"label":"record or file","tip":"a record, scan or transcription, or a catalogue listing for one","n":21},{"label":"not held","tip":"the archive had nothing, or did not search","n":19},{"label":"fee quote","tip":"a price for a search or a copy","n":14},{"label":"form or redirect","tip":"a form to fill in or another office to ask","n":23},{"label":"acknowledged","tip":"an automatic or courtesy reply","n":31},{"label":"bounced","tip":"the message never arrived","n":7}]}</script>
+  <script>const G = JSON.parse(document.getElementById('graph-data').textContent);
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const fmt = n => n.toLocaleString('en-US');
+const text = (x, y, s, cls = '', anchor = 'start') => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${esc(s)}</text>`;
+const mark = (keys, tip, body, focus = true, label = '') =>
+  `<g class="mark" data-keys="${keys}" data-tip="${esc(tip)}" role="img" aria-label="${esc(tip || label)}"${focus ? ' tabindex="0"' : ''}>${body}</g>`;
+const svg = (w, h, label, body) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="group" aria-label="${esc(label)}">${body}</svg>`;
+
+const GRAPHS = {
+  tree(w) {
+    const wide = w >= 560, label = 'One main bot branching into ten groups of child agents';
+    const count = g => `${g.title.join(' ')}: ${g.tasks.length} child agents`;
+    const dot = (g, i, x, y, task) => mark(`g${i}`, task, `<circle class="hit" cx="${x}" cy="${y}" r="6"/><circle class="dot" cx="${x}" cy="${y}" r="3.2"/>`, false);
+    let links = '', body = '', height;
+    if (wide) {
+      const column = w / G.tree.length, root = w / 2;
+      height = 134 + 12 * Math.max(...G.tree.map(g => Math.ceil(g.tasks.length / 3)));
+      G.tree.forEach((g, i) => {
+        const x = column * (i + .5);
+        links += `<path class="link" data-keys="g${i}" d="M${root} 28C${root} 62 ${x} 40 ${x} 76"/>`;
+        body += mark(`g${i}`, count(g), `<rect class="hit" x="${x - column / 2}" y="70" width="${column}" height="46"/><circle class="dot" cx="${x}" cy="78" r="4.5"/>${text(x, 98, g.title[0], 'small', 'middle')}${text(x, 111, g.title[1], 'small', 'middle')}`);
+        g.tasks.forEach((task, j) => { body += dot(g, i, x + (j % 3 - 1) * 12, 128 + Math.floor(j / 3) * 12, task); });
+      });
+      body += `<rect class="root" x="${root - 44}" width="88" height="28"/>${text(root, 18, 'Main bot', 'invert', 'middle')}`;
+    } else {
+      height = 46 + 26 * G.tree.length;
+      G.tree.forEach((g, i) => {
+        const y = 54 + i * 26;
+        links += `<path class="link" data-keys="g${i}" d="M10 28V${y - 8}Q10 ${y} 18 ${y}H24"/>`;
+        body += mark(`g${i}`, count(g), `<rect class="hit" x="12" y="${y - 12}" width="134" height="24"/><circle class="dot" cx="26" cy="${y}" r="4"/>${text(36, y + 3.5, g.title.join(' '), 'small')}`);
+        g.tasks.forEach((task, j) => { body += dot(g, i, 162 + j * Math.min(11, (w - 166) / 15), y, task); });
+      });
+      body += `<rect class="root" width="88" height="28"/>${text(44, 18, 'Main bot', 'invert', 'middle')}`;
+    }
+    return svg(w, height, label, links + body);
+  },
+
+  bars(w, key) {
+    const rows = G[key], left = key === 'papers' ? 158 : 66, row = key === 'papers' ? 23 : 30, max = Math.max(...rows.map(r => r.n));
+    const body = rows.map((r, i) => {
+      const y = i * row, width = Math.max(2, (w - left - 44) * r.n / max);
+      return mark(`b${i}`, r.tip, `<rect class="hit" y="${y}" width="${w}" height="${row}"/>${text(0, y + row / 2 + 4, r.label)}<rect class="bar" x="${left}" y="${y + 4}" width="${width}" height="${row - 8}"/>${text(left + width + 7, y + row / 2 + 4, fmt(r.n), 'faint')}`, true, r.label);
+    }).join('');
+    return svg(w, rows.length * row, rows.map(r => `${r.label} ${r.n}`).join(', '), body);
+  },
+
+  decades(w) {
+    const rows = G.decades, base = 170, step = w / rows.length, max = Math.max(...rows.map(r => r.n));
+    const body = rows.map((r, i) => {
+      const h = Math.max(1.5, 146 * r.n / max), x = i * step;
+      return mark(`d${i}`, `${r.label}s: ${fmt(r.n)} facts${r.label === 2020 ? '. Some date the research itself.' : ''}`, `<rect class="hit" x="${x}" width="${step}" height="${base}"/><rect class="bar" x="${x + 1}" y="${base - h}" width="${step - 2}" height="${h}"/>`)
+        + (r.n === max ? text(x + step / 2, base - h - 7, fmt(r.n), 'faint', 'middle') : '')
+        + (r.label % (w < 500 ? 100 : 50) === 0 ? text(x + step / 2, base + 17, r.label, 'faint', 'middle') : '');
+    }).join('');
+    return svg(w, 192, 'Bar graph of dated facts per decade, 1760s to 2020s, peaking in the 1940s', body + `<path class="axis" d="M0 ${base}H${w}"/>`);
+  },
+
+  names(w) {
+    const left = 104, right = w - 20, row = 38, bottom = G.names.length * row;
+    const x = year => left + (right - left) * (year - 1905) / 72;
+    let body = [1910, 1930, 1950, 1970].map(y => `<path class="grid" d="M${x(y)} 0V${bottom}"/>${text(x(y), bottom + 17, y, 'faint', 'middle')}`).join('');
+    G.names.forEach((n, i) => {
+      const y = i * row + 22;
+      body += text(0, y + 4, n.spelling) + `<path class="link" data-keys="n${i}" d="M${x(n.points[0].year)} ${y}H${x(n.points.at(-1).year)}"/>`;
+      n.points.forEach(p => {
+        body += mark(`n${i}`, `${p.year}: ${p.record}`, `<circle class="hit" cx="${x(p.year)}" cy="${y}" r="13"/><circle class="dot${p.sure ? '' : ' open'}" cx="${x(p.year)}" cy="${y}" r="5"/>${text(x(p.year), y - 10, p.year, 'small', 'middle')}`);
+      });
+    });
+    return svg(w, bottom + 24, 'Spellings of the family name by year', body);
+  },
+
+  replies(w) {
+    const total = G.replies.reduce((sum, r) => sum + r.n, 0), k = 1.9, gap = 14, wide = w >= 500;
+    const from = wide ? 86 : 52, to = w - (wide ? 200 : 148), height = total * k + gap * (G.replies.length - 1);
+    let source = (height - total * k) / 2, target = 0, body = '';
+    G.replies.forEach((r, i) => {
+      const h = r.n * k, mid = (from + to) / 2;
+      body += mark(`r${i}`, `${r.n} of ${total} replies: ${r.tip}`,
+        `<path class="band" d="M${from + 6} ${source}C${mid} ${source} ${mid} ${target} ${to} ${target}V${target + h}C${mid} ${target + h} ${mid} ${source + h} ${from + 6} ${source + h}Z"/><rect class="end" x="${to}" y="${target}" width="5" height="${h}"/>${text(to + 12, target + h / 2 + 4, `${r.n} ${r.label}`)}`);
+      source += h; target += h + gap;
+    });
+    body += `<rect class="end" x="${from}" y="${(height - total * k) / 2}" width="6" height="${total * k}"/>${text(from - 8, height / 2, total, '', 'end')}${text(from - 8, height / 2 + 14, 'replies', 'small', 'end')}`;
+    return svg(w, height + 2, `${total} archive replies by outcome`, body);
+  },
+
+};
+
+const drawn = new WeakMap();
+const observer = new ResizeObserver(entries => entries.forEach(({target}) => {
+  const width = Math.floor(target.clientWidth);
+  if (!width || drawn.get(target) === width) return;
+  drawn.set(target, width);
+  target.innerHTML = GRAPHS[target.dataset.graph](width, target.dataset.key);
+}));
+document.querySelectorAll('[data-graph]').forEach(node => observer.observe(node));
+
+const tip = document.getElementById('tip');
+function show(target, x, y) {
+  document.querySelectorAll('.graph.active').forEach(node => node.classList.remove('active'));
+  document.querySelectorAll('.lit').forEach(node => node.classList.remove('lit'));
+  tip.hidden = !target?.dataset.tip;
+  if (!target) return;
+  const graph = target.closest('.graph');
+  graph.classList.add('active');
+  graph.querySelectorAll(`[data-keys="${target.dataset.keys}"]`).forEach(node => {
+    if (!node.dataset.tip || node === target || graph.dataset.group !== undefined) node.classList.add('lit');
+  });
+  if (tip.hidden) return;
+  tip.textContent = target.dataset.tip;
+  if (x === undefined) {
+    const box = target.getBoundingClientRect();
+    x = box.x + box.width / 2; y = box.y;
+  }
+  const {width, height} = tip.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(document.documentElement.clientWidth - width - 8, x - width / 2)) + 'px';
+  tip.style.top = (y - height - 14 < 8 ? y + 18 : y - height - 14) + 'px';
+}
+const marked = event => event.target.closest?.('.graph [data-keys]:not(.link)');
+document.addEventListener('pointermove', event => { if (event.pointerType === 'mouse') show(marked(event), event.clientX, event.clientY); });
+document.addEventListener('click', event => show(marked(event), event.clientX, event.clientY));
+document.addEventListener('focusin', event => { if (event.target.matches(':focus-visible')) show(marked(event)); });
+document.addEventListener('focusout', () => show(null));
+document.addEventListener('scroll', () => show(null), {passive: true});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') show(null); });
+</script>
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
+      const prompt = document.getElementById('diy-prompt');
+      const status = (button.closest('.actions') ?? button.parentElement).querySelector('.copy-status');
+      // Open in Devin fills in the first line, so its copy leaves that line out.
+      const text = button.dataset.copy ? prompt.textContent.split('\n\n').slice(1).join('\n\n') : prompt.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = button.dataset.note ?? 'Copied.';
+        if (!button.dataset.note) setTimeout(() => { status.textContent = ''; }, 1000);
+      } catch {
+        const selection = window.getSelection(), range = document.createRange();
+        range.selectNodeContents(prompt);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Prompt selected below. Copy it with your browser.';
+      }
+    }));
+  </script>
+</body>
+</html>
