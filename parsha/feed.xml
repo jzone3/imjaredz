@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>Weekly Parsha Pick</title>
-<description>One short dvar Torah on the weekly parsha, from a rotating set of well known rabbis. A new one arrives most Thursdays. Every episode plays from, and links back to, its original publisher.</description>
+<description>One short dvar Torah on the weekly parsha, from a rotating set of well known rabbis. A new one arrives most Sundays. Every episode plays from, and links back to, its original publisher.</description>
 <language>en</language>
 <itunes:author>Weekly Parsha Pick</itunes:author>
 <itunes:explicit>false</itunes:explicit>
@@ -11,14 +11,14 @@
 <link>https://imjaredz.com/parsha/</link>
 <atom:link href="https://imjaredz.com/parsha/feed.xml" rel="self" type="application/rss+xml"/>
 <itunes:image href="https://imjaredz.com/parsha/cover.png"/>
-<lastBuildDate>Thu, 24 Dec 2026 11:00:00 +0000</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 11:00:00 +0000</lastBuildDate>
 <item>
 <title>Vayechi: The Future of the Past</title>
 <description>Rabbi Lord Jonathan Sacks, The Rabbi Sacks Legacy. About 12 minutes. Shabbat, December 26, 2026. Original episode: https://soundcloud.com/office-of-rabbi-sacks/the-future-of-the-past-vayechi-5779</description>
 <itunes:author>Rabbi Lord Jonathan Sacks</itunes:author>
 <link>https://soundcloud.com/office-of-rabbi-sacks/the-future-of-the-past-vayechi-5779</link>
 <guid isPermaLink="false">parsha-pick-2026-12-26-r3</guid>
-<pubDate>Thu, 24 Dec 2026 11:00:00 +0000</pubDate>
+<pubDate>Sun, 20 Dec 2026 11:00:00 +0000</pubDate>
 <enclosure url="https://feeds.soundcloud.com/stream/546757260-office-of-rabbi-sacks-the-future-of-the-past-vayechi-5779.mp3" length="23088796" type="audio/mpeg"/>
 <itunes:duration>720</itunes:duration>
 </item>

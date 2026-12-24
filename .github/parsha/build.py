@@ -20,7 +20,7 @@ def load(name):
 
 
 def moment(text):
-    """'2027-07-15' means noon UTC that day, an hour after a Thursday release."""
+    """'2027-07-15' means noon UTC that day, an hour after a Sunday release."""
     return datetime.fromisoformat(text if "T" in text else f"{text}T12:00").replace(tzinfo=timezone.utc)
 
 

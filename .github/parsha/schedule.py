@@ -10,7 +10,6 @@ from datetime import date, datetime, time, timedelta, timezone
 from pyluach import hebrewcal, parshios
 from pyluach.dates import GregorianDate
 
-RELEASE_DAYS_BEFORE = 2
 RELEASE_TIME = time(11, tzinfo=timezone.utc)
 SATURDAY = 5
 VEZOT_HABERACHAH = 53
@@ -33,7 +32,11 @@ class Reading:
 
     @property
     def release(self):
-        return datetime.combine(self.day - timedelta(days=RELEASE_DAYS_BEFORE), RELEASE_TIME)
+        """The Sunday before. Simchat Torah's comes a week earlier, in Sukkot, clear of Bereshit's."""
+        days = self.day.isoweekday() % 7 or 7
+        if self.portions == (VEZOT_HABERACHAH,) and days < 7:
+            days += 7
+        return datetime.combine(self.day - timedelta(days=days), RELEASE_TIME)
 
     def name(self, plan):
         return "-".join(plan[i]["parsha"] for i in self.portions) or self.holiday

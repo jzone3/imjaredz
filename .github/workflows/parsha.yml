@@ -3,7 +3,7 @@ name: Weekly parsha
 # Rebuilds /parsha from .github/parsha for the current week. Generator source: side-projects/parsha-podcast.
 on:
   schedule:
-    - cron: "17 11 * * *" # new episodes come out Thursday 11:00 UTC
+    - cron: "17 11 * * *" # new episodes come out Sunday 11:00 UTC
   workflow_dispatch:
   push:
     branches: [gh-pages]
