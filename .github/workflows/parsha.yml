@@ -1,6 +1,6 @@
 name: Weekly parsha
 
-# Rebuilds /parsha from .github/parsha for the current week. Generator source: side-projects/parsha-podcast.
+# Rebuilds /parshot from .github/parsha for the current week. Generator source: side-projects/parsha-podcast.
 on:
   schedule:
     - cron: "17 11 * * *" # new episodes come out Sunday 11:00 UTC
@@ -26,10 +26,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r .github/parsha/requirements.txt
-      - run: python .github/parsha/build.py --out parsha
+      - run: python .github/parsha/build.py --out parshot
       - name: Commit when the page or feed changed
         run: |
-          git add parsha
+          git add parshot
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
