@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weekly Parsha Pick by Jared Zoneraich</title>
+    <meta content="One short dvar Torah on the weekly parsha, from a rotating set of well known rabbis. A new one arrives most Sundays. Every episode plays from, and links back to, its original publisher." name="description">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="Jared Zoneraich">
+    <link rel="alternate" type="application/rss+xml" title="Weekly Parsha Pick" href="https://imjaredz.com/parshot/feed.xml">
+
+    <link href="/assets/img/favicon-32.png" rel="icon" sizes="32x32">
+    <link href="/assets/img/favicon.png" rel="icon" sizes="180x180">
+    <link href="/assets/img/favicon.png" rel="apple-touch-icon">
+
+    <!-- Same type, colors and spacing as the posts in imjaredz.com/writing. -->
+    <style>
+        :root {
+            --ink: #000;
+            --faint: #6b6b6b;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: monospace;
+            background: #fff;
+            color: var(--ink);
+            margin: 8px;
+            padding: 0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 72px 24px 96px;
+        }
+
+        .back {
+            display: inline-block;
+            color: var(--faint);
+            text-decoration: none;
+            margin-bottom: 36px;
+        }
+        .back::before { content: "\2190\00a0"; }
+        .back:hover { color: var(--ink); }
+
+        h1 {
+            font-family: monospace;
+            font-weight: 700;
+            font-size: 22px;
+            line-height: 1.3;
+            margin: 0 0 6px;
+            position: relative;
+        }
+        h1::before { content: "#"; font-weight: 400; color: var(--faint); position: absolute; right: 100%; margin-right: 0.6ch; }
+
+        .meta { color: var(--faint); margin: 0 0 24px; }
+        .faint { color: var(--faint); font-weight: 400; }
+
+        h2 {
+            font-weight: 400;
+            font-size: 13px;
+            color: var(--faint);
+            margin: 36px 0 14px;
+            position: relative;
+        }
+        h2::before { content: "##"; position: absolute; right: 100%; margin-right: 1ch; }
+        h3 { font-size: 18px; line-height: 1.3; margin: 0 0 4px; }
+
+        p { margin: 0 0 14px; }
+
+        a {
+            color: var(--ink);
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            text-decoration-color: #bbb;
+        }
+        a:hover { text-decoration-color: var(--ink); }
+        .faint a { color: var(--faint); }
+        .faint a:hover { color: var(--ink); }
+        :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+        .subscribe {
+            margin: 0 0 24px;
+            padding: 16px;
+            border: 2px solid var(--ink);
+            border-radius: 4px;
+        }
+        .subscribe p { margin: 0 0 12px; }
+        .apps { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; }
+        .button {
+            display: grid;
+            place-items: center;
+            min-height: 44px;
+            padding: 8px 10px;
+            border: 1px solid var(--ink);
+            border-radius: 3px;
+            background: #fff;
+            color: var(--ink);
+            font: 700 13px/1.3 monospace;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .button:hover { background: #f0f0f0; }
+        .button.primary { background: var(--ink); color: #fff; }
+        .button.primary:hover { background: #333; }
+        .rss { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
+        .rss a { display: flex; align-items: center; min-width: 0; padding: 8px 12px; background: #f6f6f6; border-radius: 3px; overflow-wrap: anywhere; }
+        .rss button { min-width: 15ch; }
+
+        .notice { border-left: 3px solid #d4d4d4; padding-left: 14px; }
+
+        .episode {
+            margin: 0 0 14px;
+            padding: 16px;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            background: #fafafa;
+        }
+        .episode p { margin: 0 0 12px; }
+        audio { display: block; width: 100%; height: 44px; }
+
+        ul { list-style: none; padding: 0; margin: 0 0 14px; }
+        ul li { margin: 0 0 12px; position: relative; }
+        ul li::before { content: "-"; position: absolute; left: -2ch; }
+
+        summary { cursor: pointer; padding: 6px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+        details .episode { margin-top: 6px; }
+
+        @media (max-width: 520px) {
+            .apps { grid-template-columns: 1fr 1fr; }
+            .apps .primary { grid-column: 1 / -1; }
+            .rss { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a class="back" href="/">back</a>
+
+        <h1>Weekly Parsha Pick</h1>
+        <p class="meta">Jared Zoneraich &middot; December 2026</p>
+
+        <section class="subscribe" aria-label="Subscribe">
+            <p><strong>Subscribe and get each new episode in your podcast app</strong></p>
+            <div class="apps">
+                <a class="button primary" href="podcast://imjaredz.com/parshot/feed.xml">Open in Apple Podcasts</a>
+                <a class="button" href="overcast://x-callback-url/add?url=https://imjaredz.com/parshot/feed.xml">Overcast</a>
+                <a class="button" href="pktc://subscribe/imjaredz.com/parshot/feed.xml">Pocket Casts</a>
+            </div>
+            <div class="rss">
+                <a href="https://imjaredz.com/parshot/feed.xml">https://imjaredz.com/parshot/feed.xml</a>
+                <button class="button" type="button" id="copy" data-feed="https://imjaredz.com/parshot/feed.xml">Copy RSS link</button>
+            </div>
+        </section>
+
+        <p>One short dvar Torah on the weekly parsha, from a rotating set of well known rabbis. A new one arrives most Sundays. Every episode plays from, and links back to, its original publisher.</p>
+        
+
+        <h2>This week</h2><h3>Tazria <span class="faint" lang="he" dir="rtl">תזריע</span></h3><p class="faint">Shabbat, April 10, 2027 &middot; 3 Nissan 5787</p><div class="episode"><p><strong>Seeing Beyond the Fog of War</strong><br><span class="faint">Rabbi Pini Dunner &middot; 9 min &middot; <a href="https://soundcloud.com/rabbipinidunner/seeing-beyond-the-fog-of-war">original at Rabbi Dunner on SoundCloud</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/1798785562-rabbipinidunner-seeing-beyond-the-fog-of-war.mp3" aria-label="Seeing Beyond the Fog of War"></audio></div>
+
+        <h2>Coming up</h2>
+        <ul><li><strong>Metzora</strong> <time class="faint" datetime="2027-04-17">&middot; Apr 17</time><br>When Not to Listen <span class="faint">&middot; Rabbi David Wolpe, 10 min</span></li><li><strong>Pesach</strong> <time class="faint" datetime="2027-04-24">&middot; Apr 24</time><br><span class="faint">Holiday reading, no episode</span></li><li><strong>Acharei Mot</strong> <time class="faint" datetime="2027-05-01">&middot; May 1</time><br>Thinking Fast and Slow <span class="faint">&middot; Rabbi Lord Jonathan Sacks, 13 min</span></li><li><strong>Kedoshim</strong> <time class="faint" datetime="2027-05-08">&middot; May 8</time><br>An Aladdin&#x27;s Cave <span class="faint">&middot; Rabbi Pini Dunner, 7 min</span></li><li><strong>Emor</strong> <time class="faint" datetime="2027-05-15">&middot; May 15</time><br>Who&#x27;s a Hypocrite <span class="faint">&middot; Rabbi David Wolpe, 10 min</span></li><li><strong>Behar</strong> <time class="faint" datetime="2027-05-22">&middot; May 22</time><br>The Power of a Curse <span class="faint">&middot; Rabbi Lord Jonathan Sacks, 10 min</span></li></ul>
+
+        <h2>Earlier</h2><details><summary>Shemini <span class="faint">&middot; April 3, 2027</span></summary><div class="episode"><p><strong>Limits</strong><br><span class="faint">Rabbi Lord Jonathan Sacks &middot; 10 min &middot; <a href="https://soundcloud.com/office-of-rabbi-sacks/shemini-cc-5780">original at The Rabbi Sacks Legacy</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/797634103-office-of-rabbi-sacks-shemini-cc-5780.mp3" aria-label="Limits"></audio></div></details><details><summary>Tzav <span class="faint">&middot; March 27, 2027</span></summary><div class="episode"><p><strong>Big and Small</strong><br><span class="faint">Rabbi David Wolpe &middot; 8 min &middot; <a href="https://podcasters.spotify.com/pod/show/rabbiwolpe/episodes/Tzav---Big-and-Small-e1bb6cr">original at Off the Pulpit with Rabbi David Wolpe</a></span></p><audio controls preload="none" src="https://anchor.fm/s/77ebc43c/podcast/play/44455771/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-11-6%2F235835197-22050-1-40fa7eb4038a603f.mp3" aria-label="Big and Small"></audio></div></details><details><summary>Vayikra <span class="faint">&middot; March 20, 2027</span></summary><div class="episode"><p><strong>The Meaning of Life</strong><br><span class="faint">Rabbi Pini Dunner &middot; 8 min &middot; <a href="https://soundcloud.com/rabbipinidunner/vayikra-the-meaning-of-life">original at Rabbi Dunner on SoundCloud</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/1010769835-rabbipinidunner-vayikra-the-meaning-of-life.mp3" aria-label="The Meaning of Life"></audio></div></details><details><summary>Pekudei <span class="faint">&middot; March 13, 2027</span></summary><div class="episode"><p><strong>On Jewish Character</strong><br><span class="faint">Rabbi Lord Jonathan Sacks &middot; 8 min &middot; <a href="https://soundcloud.com/office-of-rabbi-sacks/cc-podcast-pekudei">original at The Rabbi Sacks Legacy</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/585817026-office-of-rabbi-sacks-cc-podcast-pekudei.mp3" aria-label="On Jewish Character"></audio></div></details><details><summary>Vayakhel <span class="faint">&middot; March 6, 2027</span></summary><div class="episode"><p><strong>Turning Knowledge into Wisdom</strong><br><span class="faint">Rabbi David Wolpe &middot; 13 min &middot; <a href="https://podcasters.spotify.com/pod/show/rabbiwolpe/episodes/Vayakhel---Turning-Knowledge-into-Wisdom-e22ragb">original at Off the Pulpit with Rabbi David Wolpe</a></span></p><audio controls preload="none" src="https://anchor.fm/s/77ebc43c/podcast/play/69101515/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-3-22%2F925b328c-befb-ee57-812e-456dba27864e.mp3" aria-label="Turning Knowledge into Wisdom"></audio></div></details><details><summary>Ki Tisa <span class="faint">&middot; February 27, 2027</span></summary><div class="episode"><p><strong>Some Chicken, Some Neck!</strong><br><span class="faint">Rabbi Pini Dunner &middot; 10 min &middot; <a href="https://soundcloud.com/rabbipinidunner/ki-tissa-some-chicken-some-neck">original at Rabbi Dunner on SoundCloud</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/1761700689-rabbipinidunner-ki-tissa-some-chicken-some-neck.mp3" aria-label="Some Chicken, Some Neck!"></audio></div></details><details><summary>Tetzaveh <span class="faint">&middot; February 20, 2027</span></summary><div class="episode"><p><strong>Crushed for the Light</strong><br><span class="faint">Rabbi Lord Jonathan Sacks &middot; 9 min &middot; <a href="https://soundcloud.com/office-of-rabbi-sacks/tetzaveh-5778">original at The Rabbi Sacks Legacy</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/402527781-office-of-rabbi-sacks-tetzaveh-5778.mp3" aria-label="Crushed for the Light"></audio></div></details><details><summary>Terumah <span class="faint">&middot; February 13, 2027</span></summary><div class="episode"><p><strong>Commodities and Gifts</strong><br><span class="faint">Rabbi David Wolpe &middot; 8 min &middot; <a href="https://podcasters.spotify.com/pod/show/rabbiwolpe/episodes/Terumah---Commodities-and-Gifts-e1e2fi5">original at Off the Pulpit with Rabbi David Wolpe</a></span></p><audio controls preload="none" src="https://anchor.fm/s/77ebc43c/podcast/play/47315973/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-7%2F0d4e31ba-5cc8-78be-0534-be499a7abc32.m4a" aria-label="Commodities and Gifts"></audio></div></details><details><summary>Mishpatim <span class="faint">&middot; February 6, 2027</span></summary><div class="episode"><p><strong>Justice Denied Is God Denied</strong><br><span class="faint">Rabbi Pini Dunner &middot; 8 min &middot; <a href="https://soundcloud.com/rabbipinidunner/mishpatim-podcast-2021-mp3">original at Rabbi Dunner on SoundCloud</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/983858581-rabbipinidunner-mishpatim-podcast-2021-mp3.mp3" aria-label="Justice Denied Is God Denied"></audio></div></details><details><summary>Yitro <span class="faint">&middot; January 30, 2027</span></summary><div class="episode"><p><strong>The Bond of Loyalty and Love</strong><br><span class="faint">Rabbi Lord Jonathan Sacks &middot; 11 min &middot; <a href="https://soundcloud.com/office-of-rabbi-sacks/cc-5778-yitro-the-bond-of-loyalty-and-love">original at The Rabbi Sacks Legacy</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/392349546-office-of-rabbi-sacks-cc-5778-yitro-the-bond-of-loyalty-and-love.m4a" aria-label="The Bond of Loyalty and Love"></audio></div></details><details><summary>Beshalach <span class="faint">&middot; January 23, 2027</span></summary><div class="episode"><p><strong>The Funeral March to Freedom</strong><br><span class="faint">Rabbi David Wolpe &middot; 10 min &middot; <a href="https://podcasters.spotify.com/pod/show/rabbiwolpe/episodes/Beshalach---The-Funeral-March-to-Freedom-e1ufkai">original at Off the Pulpit with Rabbi David Wolpe</a></span></p><audio controls preload="none" src="https://anchor.fm/s/77ebc43c/podcast/play/64524050/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-1-5%2F1c077e82-bace-ee8d-762e-62d343b81322.mp3" aria-label="The Funeral March to Freedom"></audio></div></details><details><summary>Bo <span class="faint">&middot; January 16, 2027</span></summary><div class="episode"><p><strong>Against Their Gods</strong><br><span class="faint">Rabbi Lord Jonathan Sacks &middot; 12 min &middot; <a href="https://soundcloud.com/office-of-rabbi-sacks/cc-podcast-bo">original at The Rabbi Sacks Legacy</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/555333066-office-of-rabbi-sacks-cc-podcast-bo.mp3" aria-label="Against Their Gods"></audio></div></details><details><summary>Va&#x27;era <span class="faint">&middot; January 9, 2027</span></summary><div class="episode"><p><strong>No Apologies</strong><br><span class="faint">Rabbi Pini Dunner &middot; 10 min &middot; <a href="https://soundcloud.com/rabbipinidunner/vaera-no-apologies">original at Rabbi Dunner on SoundCloud</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/1715150418-rabbipinidunner-vaera-no-apologies.mp3" aria-label="No Apologies"></audio></div></details><details><summary>Shemot <span class="faint">&middot; January 2, 2027</span></summary><div class="episode"><p><strong>The Light at the Heart of Darkness</strong><br><span class="faint">Rabbi Lord Jonathan Sacks &middot; 10 min &middot; <a href="https://soundcloud.com/office-of-rabbi-sacks/the-light-at-the-heart-of-darkness-shemot-5779">original at The Rabbi Sacks Legacy</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/549262737-office-of-rabbi-sacks-the-light-at-the-heart-of-darkness-shemot-5779.mp3" aria-label="The Light at the Heart of Darkness"></audio></div></details><details><summary>Vayechi <span class="faint">&middot; December 26, 2026</span></summary><div class="episode"><p><strong>The Future of the Past</strong><br><span class="faint">Rabbi Lord Jonathan Sacks &middot; 12 min &middot; <a href="https://soundcloud.com/office-of-rabbi-sacks/the-future-of-the-past-vayechi-5779">original at The Rabbi Sacks Legacy</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/546757260-office-of-rabbi-sacks-the-future-of-the-past-vayechi-5779.mp3" aria-label="The Future of the Past"></audio></div></details>
+    </div>
+    <script>
+        const copy = document.getElementById("copy");
+        copy.addEventListener("click", async () => {
+            await navigator.clipboard.writeText(copy.dataset.feed);
+            copy.textContent = "Copied";
+            setTimeout(() => { copy.textContent = "Copy RSS link"; }, 2000);
+        });
+    </script>
+</body>
+</html>
