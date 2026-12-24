@@ -54,7 +54,7 @@ def reading_on(day):
         portions=portions,
         holiday="" if portions and not simchat_torah else HOLIDAY_NAMES.get(holiday, holiday),
         hebrew=hebrew,
-        hebrew_date=f"{heb.day} {heb.month_name()} {heb.year}",
+        hebrew_date=f"{heb.day} {heb.month_name().replace('Teves', 'Tevet')} {heb.year}",
     )
 
 
