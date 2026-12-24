@@ -71,23 +71,6 @@ main { position: relative; background: var(--sea); overflow: hidden; min-width: 
 .active .town { opacity: .3; }
 .active .town.on, .active .town.on text { opacity: 1; }
 .active .town.on .origin { fill: var(--blue); stroke: #fff; stroke-width: 1.5; r: 6px; }
-@media (max-width: 600px) {
-  html, body { height: auto; }
-  body { display: flex; flex-direction: column-reverse; }
-  main { aspect-ratio: 1480 / 1080; flex: none; }
-  aside { border: 0; padding: 28px 22px; }
-  h1 { font-size: 30px; }
-}
-@media (max-width: 600px) {
-  #map { width: 94%; margin-left: 6%; }
-  .countries, .place text, .place .count, .town .who { display: none; }
-  .active .place.on text { display: block; font-size: 40px; }
-  .town text { font-size: 38px; }
-  #map text { stroke-width: 9px; }
-  .arc { stroke-width: 1.8; }
-  .active .arc.on { stroke-width: 6; }
-  .active .arc.unresolved.on { stroke-dasharray: 1 14; }
-}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 html,body{display:block;height:auto;background:#fff}
@@ -97,6 +80,21 @@ main{aspect-ratio:1480/1080;background:#fff}
 @media(min-width:601px){.place text{font-size:21px}.countries text{font-size:17px}.town text{font-size:24px}.arc{stroke-width:1.8}}
 #credit{position:absolute;right:6px;bottom:4px;font-size:10px;line-height:1.3;color:var(--gray)}
 #credit a{color:inherit}
+@media(max-width:600px){
+  html,body{height:100%}
+  main{display:flex;flex-direction:column;height:100%;aspect-ratio:auto}
+  #map{flex:1;min-height:0;height:auto;touch-action:manipulation}
+  #credit{position:static;padding:4px 8px 0;text-align:right}
+  .place text,.town text{font-size:37px}
+  .countries text{font-size:28px;letter-spacing:.1em}
+  #map text{stroke-width:9px}
+  #map text.off{visibility:hidden}
+  .arc{stroke-width:2}
+  .origin{r:5px;stroke-width:2}
+  .active .arc.on{stroke-width:5}
+  .active .arc.unresolved.on{stroke-dasharray:1 12}
+  .active .town.on .origin{r:9px}
+}
 </style>
 </head>
 <body>
@@ -121,26 +119,57 @@ const places = [...map.querySelectorAll('.place')].map(node => {
     label: ['x', 'y', 'text-anchor'].map(name => text.getAttribute(name)) };
 });
 
-// Phones show only the selected label, in larger type, so it sits closer to the middle of the map.
-function phoneLabel({ node, radius }) {
-  if (!node.classList.contains('east')) return [radius + 10, 14, 'start'];
-  const above = node.classList.contains('unresolved') || node.dataset.key === 'riga-ghetto';
-  return [16, above ? -radius - 14 : radius + 40, 'end'];
+const phone = matchMedia('(max-width: 600px)');
+const wide = map.getAttribute('viewBox'), narrow = [45, 100, 1270, 960];
+const origins = [...map.querySelectorAll('.town')].map(node => {
+  const { e, f } = node.transform.baseVal.getItem(0).matrix, text = node.querySelector('text');
+  return { node, text, x: e, y: f, radius: 5, label: ['x', 'y', 'text-anchor'].map(name => text.getAttribute(name)) };
+});
+const countries = [...map.querySelectorAll('.countries text')];
+
+// Phones use larger type, so each label takes the first free spot around its marker and hides when there is none.
+function phoneLabels() {
+  const active = map.classList.contains('active');
+  const taken = places.map(({ node, x, y, radius }) => active && !node.classList.contains('on') ? [Infinity, 0, Infinity, 0] : [x - radius, y - radius, x + radius, y + radius]);
+  const [left, top, width, height] = narrow;
+  const fits = (box, own) => box[0] >= left + 6 && box[1] >= top && box[2] <= left + width - 6 && box[3] <= top + height &&
+    taken.every((other, i) => i === own || box[0] >= other[2] || box[2] <= other[0] || box[1] >= other[3] || box[3] <= other[1]);
+  const labels = [...places].sort((a, b) => b.radius - a.radius).concat(origins).filter(({ node }) => active ? node.classList.contains('on') : node.matches('.place'));
+  for (const { text } of [...places, ...origins]) text.classList.add('off');
+  for (const { text, x, y, radius } of labels) {
+    const w = text.getComputedTextLength(), gap = radius + 9, own = places.findIndex(place => place.x === x && place.y === y);
+    const spots = [[-w / 2, -gap], [-w / 2, gap + 27], [gap, 13], [-gap - w, 13], [-w + 30, -gap], [-w + 30, gap + 27], [-30, -gap], [-30, gap + 27], [gap, -21], [gap, 47], [-gap - w, -21], [-gap - w, 47]];
+    const spot = spots.find(([dx, dy]) => fits([x + dx, y + dy - 29, x + dx + w, y + dy + 7], own));
+    if (!spot) continue;
+    const [dx, dy] = spot;
+    text.classList.remove('off');
+    text.setAttribute('text-anchor', 'start');
+    text.setAttribute('x', dx);
+    text.setAttribute('y', dy);
+    taken.push([x + dx - 6, y + dy - 29, x + dx + w + 6, y + dy + 7]);
+  }
+  for (const text of countries) {
+    const { x, y, width: w, height: h } = text.getBBox();
+    text.classList.toggle('off', !fits([x, y, x + w, y + h], -1));
+  }
 }
 
-const phone = matchMedia('(max-width: 600px)');
 function layout() {
+  map.setAttribute('viewBox', phone.matches ? narrow.join(' ') : wide);
+  for (const { text, label } of origins) label.forEach((value, i) => text.setAttribute(['x', 'y', 'text-anchor'][i], value));
   for (const place of places) {
     const { node, text, x, y, radius } = place;
-    (phone.matches ? phoneLabel(place) : place.label).forEach((value, i) => text.setAttribute(['x', 'y', 'text-anchor'][i], value));
+    place.label.forEach((value, i) => text.setAttribute(['x', 'y', 'text-anchor'][i], value));
     const nearest = Math.min(...places.filter(other => other !== place).map(other => Math.hypot(other.x - x, other.y - y)));
     const reach = Math.max(radius, Math.min(15, nearest / 2)), box = phone.matches ? { x: 0, y: 0, width: 0, height: 0 } : text.getBBox();
     const left = Math.min(box.x, -reach), top = Math.min(box.y, -reach);
     const size = { x: left, y: top, width: Math.max(box.x + box.width, reach) - left, height: Math.max(box.y + box.height, reach) - top };
     for (const [name, value] of Object.entries(size)) node.querySelector('.target').setAttribute(name, value);
   }
+  if (phone.matches) phoneLabels();
 }
 layout();
+document.fonts.ready.then(layout);
 phone.addEventListener('change', layout);
 
 function show(hit) {
@@ -158,13 +187,22 @@ function show(hit) {
     const {key} = node.dataset;
     node.classList.toggle('on', shown.some(p => p.place === key || p.town === towns[key]));
   }
+  if (phone.matches) phoneLabels();
 }
 const target = node => node.closest?.('[data-key], [data-person]') ?? null;
+// Markers are smaller than a fingertip on phones, so a tap picks the nearest one.
+function tapped(e) {
+  if (!phone.matches || !e.detail) return target(e.target);
+  const { x, y } = new DOMPoint(e.clientX, e.clientY).matrixTransform(map.getScreenCTM().inverse());
+  const distance = spot => Math.max(0, Math.hypot(spot.x - x, spot.y - y) - spot.radius);
+  const nearest = [...places, ...origins].reduce((a, b) => distance(b) < distance(a) ? b : a);
+  return distance(nearest) * map.getScreenCTM().a < 22 ? nearest.node : target(e.target);
+}
 map.addEventListener('pointerover', e => show(target(e.target) ?? pinned));
 map.addEventListener('pointerleave', () => show(pinned));
 map.addEventListener('focusin', e => show(target(e.target)));
 map.addEventListener('focusout', () => show(pinned));
-map.addEventListener('click', e => { pinned = target(e.target); show(pinned); });
+map.addEventListener('click', e => { pinned = tapped(e); show(pinned); });
 map.addEventListener('keydown', e => {
   if (e.key === 'Escape') { pinned = null; show(null); }
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pinned = target(e.target); show(pinned); }
