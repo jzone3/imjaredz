@@ -83,17 +83,17 @@ def escaped(episode):
 
 def player(episode):
     e = escaped(episode)
-    part = f'<p class="part">{e["parsha"]} · {e["part"]} of {e["parts"]}</p>' if episode["parts"] > 1 else ""
+    part = f'{e["parsha"]} ({e["part"]} of {e["parts"]}): ' if episode["parts"] > 1 else ""
     return (
-        f'<div class="episode">{part}<h3>{e["title"]}</h3>'
-        f'<p class="who">{e["speaker"]} · {minutes(episode)}</p>'
-        f'<audio controls preload="none" src="{e["audio"]}" aria-label="{e["title"]}"></audio>'
-        f'<p class="source"><a href="{e["link"]}">Original at {e["source"]}</a></p></div>'
+        f'<div class="episode"><p><strong>{part}{e["title"]}</strong><br>'
+        f'<span class="faint">{e["speaker"]} &middot; {minutes(episode)} &middot; '
+        f'<a href="{e["link"]}">original at {e["source"]}</a></span></p>'
+        f'<audio controls preload="none" src="{e["audio"]}" aria-label="{e["title"]}"></audio></div>'
     )
 
 
 def when(reading):
-    return f"{day_name(reading)}, {long_date(reading.day)} · {html.escape(reading.hebrew_date)}"
+    return f"{day_name(reading)}, {long_date(reading.day)} &middot; {html.escape(reading.hebrew_date)}"
 
 
 def notice(plan, schedule):
@@ -117,24 +117,24 @@ def build_page(config, plan, schedule):
     hero = "<p>No episodes yet.</p>"
     if schedule.released:
         reading, episodes = schedule.released[0]
-        label = "This week" if schedule.current_is_out else "Latest"
-        double = '<span class="tag">Double portion</span>' if len(reading.portions) > 1 else ""
+        double = " &middot; double portion" if len(reading.portions) > 1 else ""
         hero = (
-            f'<p class="label">{label}{double}</p>'
-            f'<h2>{html.escape(reading.name(plan))}<span lang="he" dir="rtl">{reading.hebrew}</span></h2>'
-            f'<p class="when">{when(reading)}</p>{"".join(map(player, episodes))}'
+            f'<h2>{"This week" if schedule.current_is_out else "Latest"}{double}</h2>'
+            f'<h3>{html.escape(reading.name(plan))} <span class="faint" lang="he" dir="rtl">{reading.hebrew}</span></h3>'
+            f'<p class="faint">{when(reading)}</p>{"".join(map(player, episodes))}'
         )
     rows = []
     for reading, episodes in schedule.upcoming:
         picks = "".join(
-            f'<p>{html.escape(e["title"])}<small>{html.escape(e["speaker"])} · {minutes(e)}</small></p>' for e in episodes
-        ) or '<p class="rest">Holiday reading, no episode</p>'
+            f'<br>{html.escape(e["title"])} <span class="faint">&middot; {html.escape(e["speaker"])}, {minutes(e)}</span>'
+            for e in episodes
+        ) or '<br><span class="faint">Holiday reading, no episode</span>'
         rows.append(
-            f'<li{"" if episodes else " class=holiday"}><time datetime="{reading.day}">{reading.day:%b} {reading.day.day}</time>'
-            f'<div><h3>{html.escape(reading.name(plan))}</h3>{picks}</div></li>'
+            f'<li><strong>{html.escape(reading.name(plan))}</strong> '
+            f'<time class="faint" datetime="{reading.day}">&middot; {reading.day:%b} {reading.day.day}</time>{picks}</li>'
         )
     earlier = "".join(
-        f'<details><summary><span>{html.escape(reading.name(plan))}</span><small>{long_date(reading.day)}</small></summary>'
+        f'<details><summary>{html.escape(reading.name(plan))} <span class="faint">&middot; {long_date(reading.day)}</span></summary>'
         f'{"".join(map(player, episodes))}</details>'
         for reading, episodes in schedule.released[1:]
     )
@@ -146,5 +146,5 @@ def build_page(config, plan, schedule):
         notice=notice(plan, schedule),
         hero=hero,
         upcoming="".join(rows),
-        earlier=f"<section><h2>Earlier</h2>{earlier}</section>" if earlier else "",
+        earlier=f"<h2>Earlier</h2>{earlier}" if earlier else "",
     )
