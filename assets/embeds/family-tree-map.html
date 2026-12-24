@@ -80,11 +80,13 @@ main{aspect-ratio:1480/1080;background:#fff}
 @media(min-width:601px){.place text{font-size:21px}.countries text{font-size:17px}.town text{font-size:24px}.arc{stroke-width:1.8}}
 #credit{position:absolute;right:6px;bottom:4px;font-size:10px;line-height:1.3;color:var(--gray)}
 #credit a{color:inherit}
-@media(max-width:600px){
+@media(max-width:600px),(hover:none){
   html,body{height:100%}
   main{display:flex;flex-direction:column;height:100%;aspect-ratio:auto}
   #map{flex:1;min-height:0;height:auto;touch-action:manipulation}
   #credit{position:static;padding:4px 8px 0;text-align:right}
+}
+@media(max-width:600px){
   .place text,.town text{font-size:37px}
   .countries text{font-size:28px;letter-spacing:.1em}
   #map text{stroke-width:9px}
@@ -198,7 +200,8 @@ function tapped(e) {
   const nearest = [...places, ...origins].reduce((a, b) => distance(b) < distance(a) ? b : a);
   return distance(nearest) * map.getScreenCTM().a < 22 ? nearest.node : target(e.target);
 }
-map.addEventListener('pointerover', e => show(target(e.target) ?? pinned));
+// A touch also fires pointerover when it starts a scroll, so only a tap (click) selects on touchscreens.
+map.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') show(target(e.target) ?? pinned); });
 map.addEventListener('pointerleave', () => show(pinned));
 map.addEventListener('focusin', e => show(target(e.target)));
 map.addEventListener('focusout', () => show(pinned));
