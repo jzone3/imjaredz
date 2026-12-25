@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weekly Parsha Pick by Jared Zoneraich</title>
+    <meta content="One short dvar Torah on the weekly parsha, from a rotating set of well known rabbis. A new one arrives most Sundays. Every episode plays from, and links back to, its original publisher." name="description">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="Jared Zoneraich">
+    <link rel="alternate" type="application/rss+xml" title="Weekly Parsha Pick" href="https://imjaredz.com/parshot/feed.xml">
+
+    <link href="/assets/img/favicon-32.png" rel="icon" sizes="32x32">
+    <link href="/assets/img/favicon.png" rel="icon" sizes="180x180">
+    <link href="/assets/img/favicon.png" rel="apple-touch-icon">
+
+    <!-- Same type, colors and spacing as the posts in imjaredz.com/writing. -->
+    <style>
+        :root {
+            --ink: #000;
+            --faint: #6b6b6b;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: monospace;
+            background: #fff;
+            color: var(--ink);
+            margin: 8px;
+            padding: 0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 72px 24px 96px;
+        }
+
+        .back {
+            display: inline-block;
+            color: var(--faint);
+            text-decoration: none;
+            margin-bottom: 36px;
+        }
+        .back::before { content: "\2190\00a0"; }
+        .back:hover { color: var(--ink); }
+
+        h1 {
+            font-family: monospace;
+            font-weight: 700;
+            font-size: 22px;
+            line-height: 1.3;
+            margin: 0 0 6px;
+            position: relative;
+        }
+        h1::before { content: "#"; font-weight: 400; color: var(--faint); position: absolute; right: 100%; margin-right: 0.6ch; }
+
+        .meta { color: var(--faint); margin: 0 0 24px; }
+        .faint { color: var(--faint); font-weight: 400; }
+
+        h2 {
+            font-weight: 400;
+            font-size: 13px;
+            color: var(--faint);
+            margin: 36px 0 14px;
+            position: relative;
+        }
+        h2::before { content: "##"; position: absolute; right: 100%; margin-right: 1ch; }
+        h3 { font-size: 18px; line-height: 1.3; margin: 0 0 4px; }
+
+        p { margin: 0 0 14px; }
+
+        a {
+            color: var(--ink);
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            text-decoration-color: #bbb;
+        }
+        a:hover { text-decoration-color: var(--ink); }
+        .faint a { color: var(--faint); }
+        .faint a:hover { color: var(--ink); }
+        :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+        .subscribe {
+            margin: 0 0 24px;
+            padding: 16px;
+            border: 2px solid var(--ink);
+            border-radius: 4px;
+        }
+        .subscribe p { margin: 0 0 12px; }
+        .apps { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; }
+        .button {
+            display: grid;
+            place-items: center;
+            min-height: 44px;
+            padding: 8px 10px;
+            border: 1px solid var(--ink);
+            border-radius: 3px;
+            background: #fff;
+            color: var(--ink);
+            font: 700 13px/1.3 monospace;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .button:hover { background: #f0f0f0; }
+        .button.primary { background: var(--ink); color: #fff; }
+        .button.primary:hover { background: #333; }
+        .rss { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 8px; }
+        .rss a { display: flex; align-items: center; min-width: 0; padding: 8px 12px; background: #f6f6f6; border-radius: 3px; overflow-wrap: anywhere; }
+        .rss button { min-width: 15ch; }
+
+        .notice { border-left: 3px solid #d4d4d4; padding-left: 14px; }
+
+        .episode {
+            margin: 0 0 14px;
+            padding: 16px;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            background: #fafafa;
+        }
+        .episode p { margin: 0 0 12px; }
+        audio { display: block; width: 100%; height: 44px; }
+
+        ul { list-style: none; padding: 0; margin: 0 0 14px; }
+        ul li { margin: 0 0 12px; position: relative; }
+        ul li::before { content: "-"; position: absolute; left: -2ch; }
+
+        summary { cursor: pointer; padding: 6px 0; }
+        summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+        details .episode { margin-top: 6px; }
+
+        @media (max-width: 520px) {
+            .apps { grid-template-columns: 1fr 1fr; }
+            .apps .primary { grid-column: 1 / -1; }
+            .rss { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a class="back" href="/">back</a>
+
+        <h1>Weekly Parsha Pick</h1>
+        <p class="meta">Jared Zoneraich &middot; December 2026</p>
+
+        <section class="subscribe" aria-label="Subscribe">
+            <p><strong>Subscribe and get each new episode in your podcast app</strong></p>
+            <div class="apps">
+                <a class="button primary" href="podcast://imjaredz.com/parshot/feed.xml">Open in Apple Podcasts</a>
+                <a class="button" href="overcast://x-callback-url/add?url=https://imjaredz.com/parshot/feed.xml">Overcast</a>
+                <a class="button" href="pktc://subscribe/imjaredz.com/parshot/feed.xml">Pocket Casts</a>
+            </div>
+            <div class="rss">
+                <a href="https://imjaredz.com/parshot/feed.xml">https://imjaredz.com/parshot/feed.xml</a>
+                <button class="button" type="button" id="copy" data-feed="https://imjaredz.com/parshot/feed.xml">Copy RSS link</button>
+            </div>
+        </section>
+
+        <p>One short dvar Torah on the weekly parsha, from a rotating set of well known rabbis. A new one arrives most Sundays. Every episode plays from, and links back to, its original publisher.</p>
+        
+
+        <h2>This week</h2><h3>Va&#x27;era <span class="faint" lang="he" dir="rtl">וארא</span></h3><p class="faint">Shabbat, January 9, 2027 &middot; 1 Shevat 5787</p><div class="episode"><p><strong>No Apologies</strong><br><span class="faint">Rabbi Pini Dunner &middot; 10 min &middot; <a href="https://soundcloud.com/rabbipinidunner/vaera-no-apologies">original at Rabbi Dunner on SoundCloud</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/1715150418-rabbipinidunner-vaera-no-apologies.mp3" aria-label="No Apologies"></audio></div>
+
+        <h2>Coming up</h2>
+        <ul><li><strong>Bo</strong> <time class="faint" datetime="2027-01-16">&middot; Jan 16</time><br>Against Their Gods <span class="faint">&middot; Rabbi Lord Jonathan Sacks, 12 min</span></li><li><strong>Beshalach</strong> <time class="faint" datetime="2027-01-23">&middot; Jan 23</time><br>The Funeral March to Freedom <span class="faint">&middot; Rabbi David Wolpe, 10 min</span></li><li><strong>Yitro</strong> <time class="faint" datetime="2027-01-30">&middot; Jan 30</time><br>The Bond of Loyalty and Love <span class="faint">&middot; Rabbi Lord Jonathan Sacks, 11 min</span></li><li><strong>Mishpatim</strong> <time class="faint" datetime="2027-02-06">&middot; Feb 6</time><br>Justice Denied Is God Denied <span class="faint">&middot; Rabbi Pini Dunner, 8 min</span></li><li><strong>Terumah</strong> <time class="faint" datetime="2027-02-13">&middot; Feb 13</time><br>Commodities and Gifts <span class="faint">&middot; Rabbi David Wolpe, 8 min</span></li><li><strong>Tetzaveh</strong> <time class="faint" datetime="2027-02-20">&middot; Feb 20</time><br>Crushed for the Light <span class="faint">&middot; Rabbi Lord Jonathan Sacks, 9 min</span></li></ul>
+
+        <h2>Earlier</h2><details><summary>Shemot <span class="faint">&middot; January 2, 2027</span></summary><div class="episode"><p><strong>The Light at the Heart of Darkness</strong><br><span class="faint">Rabbi Lord Jonathan Sacks &middot; 10 min &middot; <a href="https://soundcloud.com/office-of-rabbi-sacks/the-light-at-the-heart-of-darkness-shemot-5779">original at The Rabbi Sacks Legacy</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/549262737-office-of-rabbi-sacks-the-light-at-the-heart-of-darkness-shemot-5779.mp3" aria-label="The Light at the Heart of Darkness"></audio></div></details><details><summary>Vayechi <span class="faint">&middot; December 26, 2026</span></summary><div class="episode"><p><strong>The Future of the Past</strong><br><span class="faint">Rabbi Lord Jonathan Sacks &middot; 12 min &middot; <a href="https://soundcloud.com/office-of-rabbi-sacks/the-future-of-the-past-vayechi-5779">original at The Rabbi Sacks Legacy</a></span></p><audio controls preload="none" src="https://feeds.soundcloud.com/stream/546757260-office-of-rabbi-sacks-the-future-of-the-past-vayechi-5779.mp3" aria-label="The Future of the Past"></audio></div></details>
+    </div>
+    <script>
+        const copy = document.getElementById("copy");
+        copy.addEventListener("click", async () => {
+            await navigator.clipboard.writeText(copy.dataset.feed);
+            copy.textContent = "Copied";
+            setTimeout(() => { copy.textContent = "Copy RSS link"; }, 2000);
+        });
+    </script>
+</body>
+</html>

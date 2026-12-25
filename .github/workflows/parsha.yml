@@ -1,6 +1,6 @@
 name: Weekly parsha
 
-# Rebuilds /parshot from .github/parsha for the current week. Generator source: side-projects/parsha-podcast.
+# Puts the current week from .github/parsha/weeks into /parshot. Generator source: side-projects/parsha-podcast.
 on:
   schedule:
     - cron: "17 11 * * *" # new episodes come out Sunday 11:00 UTC
@@ -25,8 +25,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r .github/parsha/requirements.txt
-      - run: python .github/parsha/build.py --out parshot
+      - name: Copy this week's prepared files, or build them fresh once the prepared weeks run out
+        run: |
+          python .github/parsha/publish.py .github/parsha/weeks parshot && exit 0
+          pip install -r .github/parsha/requirements.txt
+          python .github/parsha/build.py --out parshot
       - name: Commit when the page or feed changed
         run: |
           git add parshot

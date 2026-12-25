@@ -25,13 +25,13 @@ def moment(text):
 
 
 def build(out, now, site_url=None):
-    config, plan = load("config.json"), load("plan.json")
+    config, plans = load("config.json"), [load("plan.json"), load("plan_year_two.json")]
     if site_url:
         config["site_url"] = site_url
-    schedule = schedule_at(now, plan, load("picks.json"), date.fromisoformat(config["first_reading"]))
+    schedule = schedule_at(now, plans, load("picks.json"), date.fromisoformat(config["first_reading"]))
     out.mkdir(parents=True, exist_ok=True)
-    (out / "feed.xml").write_text(build_feed(config, plan, schedule), encoding="utf-8")
-    (out / "index.html").write_text(build_page(config, plan, schedule), encoding="utf-8")
+    (out / "feed.xml").write_text(build_feed(config, plans[0], schedule), encoding="utf-8")
+    (out / "index.html").write_text(build_page(config, plans[0], schedule), encoding="utf-8")
     if (ROOT / "cover.png").exists():
         shutil.copyfile(ROOT / "cover.png", out / "cover.png")
     return schedule
