@@ -4,8 +4,10 @@ Follows the reading schedule outside Israel. A reading is a Shabbat, or Simchat 
 when the last portion of the Torah is read.
 """
 import re
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta, timezone
+from functools import lru_cache
 
 from pyluach import hebrewcal, parshios
 from pyluach.dates import GregorianDate
@@ -42,6 +44,7 @@ class Reading:
         return "-".join(plan[i]["parsha"] for i in self.portions) or self.holiday
 
 
+@lru_cache(maxsize=None)
 def reading_on(day):
     """The reading on `day`, or None on a day without one."""
     greg = GregorianDate(day.year, day.month, day.day)
@@ -101,10 +104,13 @@ class Schedule:
     upcoming: list  # (reading, episodes) not out yet, soonest first
 
 
-def schedule_at(now, plan, swaps, first_reading, upcoming=6):
-    released, later, current = [], [], None
+def schedule_at(now, plans, swaps, first_reading, upcoming=6):
+    """Each time a portion comes around it takes the next of `plans`, then starts over."""
+    released, later, current, times_read = [], [], None, Counter()
     for reading in readings_from(first_reading):
-        episodes = episodes_for(reading, plan, swaps)
+        turn = max((times_read[i] for i in reading.portions), default=0)
+        times_read.update(reading.portions)
+        episodes = episodes_for(reading, plans[turn % len(plans)], swaps)
         out = reading.release <= now
         if out and episodes:
             released.insert(0, (reading, episodes))
